@@ -5,7 +5,7 @@ import { applyCopy } from "../apply/apply-copy";
 import { getTheCreatorJsonLd, getTheCreatorRouteHead, theCreatorPageCopy, THECREATOR_LANGS } from "./thecreator-page-copy";
 
 const BASE = process.env["SSR_BASE_URL"] ?? "http://localhost:8080";
-const CASH_CLAIMS = [/angel/i, /takes cash/i, /invests directly/i, /investerar kapital/i, /kontanter och aktier/i, /ängelinvestering/i];
+const CASH_CLAIMS = [/angel capital/i, /angel investment/i, /invests capital/i, /cash and equity/i, /cash \+ equity/i, /takes cash/i, /invests directly/i, /investerar kapital/i, /kontanter och aktier/i, /ängelinvestering/i];
 
 describe("TheCreator page copy", () => {
   for (const lang of THECREATOR_LANGS) {
@@ -37,6 +37,19 @@ describe("TheCreator page copy", () => {
   });
 });
 
+describe("Site copy has no cash-investment claims (owner decision 2026-11-28)", () => {
+  const files = ["src/pages/PartnerPage.tsx", "src/lib/mcp/tools/company-overview.ts", "src/pages/StoryPage.tsx", "src/pages/BuildForEquity.tsx"];
+  for (const f of files) test(f, () => {
+    const t = readFileSync(f, "utf8");
+    for (const re of [/angel capital/i, /angel investment/i, /invests? capital/i, /cash and equity/i, /cash \+ equity/i, /cash-plus-equity/i, /investing capital/i]) assert.ok(!re.test(t), `${f} matches ${re}`);
+  });
+  test("angel page copy says no cash in all languages", () => {
+    for (const [f, re] of [["src/i18n/translations/en.ts", /no cash investments/], ["src/i18n/translations/sv.ts", /inga kontanta investeringar/], ["src/i18n/translations/es.ts", /no realizamos inversiones en efectivo/]] as const) {
+      assert.ok(re.test(readFileSync(f, "utf8")), f);
+    }
+  });
+});
+
 describe("Sitemap and AI files", () => {
   test("sitemap lists the three TheCreator URLs with hreflang alternates", () => {
     const xml = readFileSync("public/sitemap.xml", "utf8");
@@ -45,7 +58,7 @@ describe("Sitemap and AI files", () => {
     }
     assert.ok(xml.includes('hreflang="x-default" href="https://ravolution.se/en/thecreator"'));
   });
-  test("llms.txt, llm.txt and llms-full.txt make no cash/angel investment claims", () => {
+  test("llms.txt, llm.txt and llms-full.txt make no cash investment claims; angel is in kind", () => {
     const llms = readFileSync("public/llms.txt", "utf8");
     assert.equal(readFileSync("public/llm.txt", "utf8"), llms);
     for (const file of ["public/llms.txt", "public/llms-full.txt"]) {
@@ -53,7 +66,8 @@ describe("Sitemap and AI files", () => {
       for (const re of CASH_CLAIMS) assert.ok(!re.test(text), `${file} matches ${re}`);
     }
     assert.ok(llms.includes("/en/thecreator"));
-    assert.ok(!llms.includes("/en/angel-investor"));
+    assert.ok(llms.includes("/en/angel-investor"));
+    assert.ok(/in[- ]kind/i.test(llms));
   });
   test("llms-full.txt carries every TheCreator and apply FAQ", () => {
     const full = readFileSync("public/llms-full.txt", "utf8");

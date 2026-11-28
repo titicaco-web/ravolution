@@ -521,7 +521,7 @@ const entries: Entry[] = [
     sortYear: 2025,
     kicker: "The turn",
     title: "Ravolution becomes an invention company",
-    body: "The holding company is rebuilt with one job: invent platforms, file the patents, build the brands and strategy — and invest, taking payment in cash and equity rather than fees.",
+    body: "The holding company is rebuilt with one job: invent platforms, file the patents, build the brands and strategy — and back founders as an angel investor in kind, investing work and IP for equity rather than fees.",
     highlight: true,
   },
 ];

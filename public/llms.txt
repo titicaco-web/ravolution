@@ -20,6 +20,7 @@ TheCreator is a founder and startup operating system built by Ravolution AB: one
 - [Home](/en): Overview of the invention company, portfolio, and three engagement pillars.
 - [About Ivan Daza](/en/about): Founder biography, expertise, track record, and vision.
 - [Services](/en/services): Platform development, product & design, AI systems, and IP/patent strategy.
+- [Angel Investor](/en/angel-investor): In-kind angel investing — build, IP/patents and network for equity; no cash investments.
 - [Build for Equity](/en/build-for-equity): Partnership model — we build defensible platforms in exchange for equity.
 - [Invest](/en/invest): Investor landing page for qualified leads.
 - [Portfolio](/en/portfolio): Operated and licensed platforms across 6+ industries.

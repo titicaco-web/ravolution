@@ -19,14 +19,14 @@ const PILLARS = [
   { n: "02", t: "Brand & identity", d: "Positioning, naming and a design system the product can grow inside." },
   { n: "03", t: "Sales & go-to-market", d: "Pricing, channels and the first paying customers." },
   { n: "04", t: "Concept evolution", d: "Refining the idea to meet where the market is going, not only where it is." },
-  { n: "05", t: "Capital & IP", d: "Angel investment plus patent strategy — 28 patents and 369 claims of our own." },
+  { n: "05", t: "IP & investor readiness", d: "Angel-style backing in kind: patent strategy (28 patents and 369 claims of our own) and getting you ready for your own raise." },
 ];
 
 const GAPS = [
   { t: "Usability", d: "The technology works, but nobody outside the team can use it." },
   { t: "Brand", d: "No name, no story, no reason for anyone to trust it." },
   { t: "Go-to-market", d: "No pricing, no channel, no first ten customers." },
-  { t: "Capital", d: "No runway to fix the three above before the idea goes cold." },
+  { t: "Runway", d: "No team or budget to fix the three above before the idea goes cold." },
 ];
 
 const PORTFOLIO = [
@@ -44,11 +44,11 @@ const LOOK_FOR = [
 const FAQS = [
   {
     q: "What does Ravolution offer startups?",
-    a: "Ravolution partners with early-stage founders by building the product, brand and go-to-market strategy, refining the original concept for future demand, and investing capital. It is paid in cash and equity rather than fees.",
+    a: "Ravolution partners with early-stage founders by building the product, brand and go-to-market strategy, refining the original concept for future demand, and protecting the IP. Ravolution works like an angel investor in kind: it invests work, IP and network for equity rather than fees, and makes no cash investments.",
   },
   {
-    q: "Does Ravolution invest cash or only services?",
-    a: "Both. Ravolution invests capital as an angel investor and also contributes engineering, brand and sales strategy, taking equity alongside cash.",
+    q: "Does Ravolution invest cash?",
+    a: "No. Ravolution makes no cash investments. It backs founders like an angel investor in kind — engineering, brand, sales strategy, IP and network — in exchange for equity, and helps you become investor-ready for your own raise.",
   },
   {
     q: "What stage of startup does Ravolution partner with?",
@@ -56,7 +56,7 @@ const FAQS = [
   },
   {
     q: "What does Ravolution take in return?",
-    a: "A combination of cash and equity, agreed case by case and documented under Swedish law. Founders keep clear majority control.",
+    a: "Equity, agreed case by case and documented under Swedish law. Founders keep clear majority control.",
   },
   {
     q: "Which sectors does Ravolution focus on?",
@@ -81,7 +81,7 @@ const PartnerPage = () => {
     email: "ivan.daza@ravolution.se",
     founder: { "@type": "Person", name: "Ivan Daza" },
     description:
-      "Swedish invention company and angel investor that partners with early-stage deep-tech startups by building product, brand and go-to-market, and investing capital, in exchange for cash and equity.",
+      "Swedish invention company and in-kind angel investor that partners with early-stage deep-tech startups by building product, brand, IP and go-to-market in exchange for equity — no cash investments.",
     areaServed: "Worldwide",
     address: { "@type": "PostalAddress", addressLocality: "Stockholm", addressCountry: "SE" },
     sameAs: [
@@ -95,7 +95,7 @@ const PartnerPage = () => {
         "@type": "Service",
         name: "Venture partnership for early-stage startups",
         serviceType:
-          "Tech build, branding, go-to-market, concept refinement and capital in exchange for cash and equity",
+          "Tech build, branding, go-to-market, concept refinement and IP/patent strategy in exchange for equity (no cash investments)",
         provider: { "@type": "Organization", name: "Ravolution AB" },
         areaServed: "Worldwide",
         audience: {
@@ -120,10 +120,10 @@ const PartnerPage = () => {
   return (
     <>
       <Helmet>
-        <title>Partner with Ravolution AB — We Build, Brand &amp; Fund Early-Stage Startups</title>
+        <title>Partner with Ravolution AB — We Build, Brand &amp; Protect Early-Stage Startups</title>
         <meta
           name="description"
-          content="Ravolution partners with early-stage founders — building product, brand and go-to-market, and investing cash + equity. Apply or send your deck."
+          content="Ravolution partners with early-stage founders — building product, brand, IP and go-to-market for equity. No cash investments. Apply or send your deck."
         />
         <link rel="canonical" href="https://ravolution.se/en/partner" />
         <link rel="alternate" hrefLang="en" href="https://ravolution.se/en/partner" />
@@ -132,10 +132,10 @@ const PartnerPage = () => {
         <link rel="alternate" hrefLang="x-default" href="https://ravolution.se/en/partner" />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://ravolution.se/en/partner" />
-        <meta property="og:title" content="Partner with Ravolution AB — We Build, Brand & Fund Early-Stage Startups" />
+        <meta property="og:title" content="Partner with Ravolution AB — We Build, Brand & Protect Early-Stage Startups" />
         <meta
           property="og:description"
-          content="We don't just back startups. We build them — product, brand, go-to-market and capital, paid in cash and equity."
+          content="We don't just back startups. We build them — product, brand, IP and go-to-market, for equity."
         />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="Partner with Ravolution AB" />
@@ -161,9 +161,9 @@ const PartnerPage = () => {
                 Great tech isn't enough. We build the rest.
               </h1>
               <p className="mt-8 text-lg md:text-xl max-w-[640px] leading-relaxed" style={{ color: `${BONE}CC` }}>
-                Ravolution partners with early-stage founders — investing capital and building the
-                product, brand, go-to-market and next-generation concept alongside you. We are paid
-                in cash and equity, so our risk is your risk.
+                Ravolution partners with early-stage founders — building the product, brand, IP,
+                go-to-market and next-generation concept alongside you. We invest work, not cash,
+                and take equity, so our risk is your risk.
               </p>
               <div className="mt-10 flex flex-wrap gap-6 items-center">
                 <Link
@@ -227,12 +227,12 @@ const PartnerPage = () => {
           <section className="py-24 px-6 md:px-12">
             <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-16 items-start">
               <h2 className={`${display} text-3xl md:text-5xl`} style={{ color: INK }}>
-                We invest with brainpower, build, and cash.
+                We invest with brainpower, build, and IP.
               </h2>
               <div>
                 <p className="text-lg leading-relaxed" style={{ color: `${INK}CC` }}>
-                  We contribute engineering, brand and strategy — and we invest capital. In return we
-                  take cash and equity. We partner deeply with a few companies rather than lightly
+                  We contribute engineering, brand, strategy and IP — an angel investor in kind, with no
+                  cash investments. In return we take equity. We partner deeply with a few companies rather than lightly
                   with many, because building is hands-on.
                 </p>
                 <p className={`${display} text-2xl md:text-3xl mt-10 leading-snug`} style={{ color: GOLD_DARK }}>

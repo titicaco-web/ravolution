@@ -33,7 +33,7 @@ const BuildForEquity = () => {
     "Scope, deliverables and decision-making rights are documented upfront.",
     "IP assignment and code ownership are handled contractually from day one.",
     "We act as a co-builder, not a vendor. Strategic alignment matters.",
-    "The model can be equity-only, cash-plus-equity or milestone-based vesting.",
+    "The model can be equity-only, a reduced fee plus equity, or milestone-based vesting — Ravolution makes no cash investments.",
     "We invest in the company's long-term defensibility, not just shipping code.",
   ];
 
