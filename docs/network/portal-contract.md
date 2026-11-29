@@ -4,8 +4,8 @@ Coordination document only. This project makes no changes to the portals.
 
 | Portal | Registered URL |
 |---|---|
-| Yotaú | https://yotau.ravolution.se/inicio |
-| Drivally | https://drivally.ravolution.se/overview |
+| Yotaú | https://thecreator.ravolution.se/w/yotau/inicio (old yotau.ravolution.se redirects here) |
+| Drivally | https://thecreator.ravolution.se/w/drivally/overview (old drivally.ravolution.se redirects here) |
 | WorldVisum (served at the thecreator host during migration) | https://thecreator.ravolution.se/overview |
 
 ## Now (phase 1)
