@@ -9,6 +9,9 @@ Ravolution AB operates a Build-for-Equity model: it invests build, product, IP/p
 TheCreator is a founder and startup operating system built by Ravolution AB: one evidence-based workspace for strategy, product, decisions, growth and fundraising, with an AI advisory board (rolling out in phases) and an investor-ready data room. It is made for pre-seed and seed founders and the investors who back them.
 
 - Page: [TheCreator](https://ravolution.se/en/thecreator) (also [Svenska](https://ravolution.se/sv/thecreator), [Español](https://ravolution.se/es/thecreator))
+- How it works: TheCreator is not outsourcing. The founder leads the company; AI agents build, research and report within the founder's rules and budget; Ravolution's advisors review and co-build (a fractional CTO in kind). Every project is built to the Ravolution Build Standard: ISO 27001-aligned security, GDPR by design, on ISO 27001-certified infrastructure.
+- Start: Discovery sprint, 29,000 SEK fixed price excl. VAT (≈ $2,841), two weeks — workspace set up from a repo or pitch deck, about 12 advisory hours, a 1,000 SEK AI credit and an evidence-based go/no-go memo; fully credited toward Pro or a Venture partnership.
+- Trust: [thecreator.ravolution.se/trust](https://thecreator.ravolution.se/trust) — data location, suppliers and their certifications, AI providers, DPA. Private AI option: EU-hosted or self-hosted open-weight models over MCP.
 - Pricing (excl. VAT, charged in SEK): Flex 0 SEK monthly minimum (managed Claude & ChatGPT at cost + 20%, advisory 2,300 SEK/h ≈ $225); Pro 9,800 SEK/month (≈ $960; managed AI at cost or your own AI connection, 2 advisory hours included); Venture partnership — equity by agreement, no cash investment.
 - Apply: https://ravolution.se/en/apply#thecreator (access is by invitation)
 - Log in: https://thecreator.ravolution.se/auth

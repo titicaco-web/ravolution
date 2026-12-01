@@ -2,6 +2,7 @@ import { EditorialShell } from "@/components/editorial/EditorialLayout";
 import TheCreatorApplySection from "@/components/apply/TheCreatorApplySection";
 import type { ApplyLanguage } from "@/components/apply/apply-copy";
 import { THECREATOR_LOGIN_URL, theCreatorPageCopy } from "@/components/thecreator/thecreator-page-copy";
+import ivanPortrait from "@/assets/ivan-daza.jpg";
 
 const INK = "#081426";
 const NAVY = "#0F2747";
@@ -49,6 +50,24 @@ export default function TheCreatorPage({ lang }: { lang: ApplyLanguage }) {
           </div>
         </section>
 
+        {/* Who does what — not outsourcing */}
+        <section className="py-20 px-6 md:px-12" style={{ background: IVORY, color: INK }}>
+          <div className="max-w-6xl mx-auto">
+            <p className={mono} style={{ color: GOLD_DARK }}>{c.rolesLabel}</p>
+            <h2 className={`${display} text-3xl md:text-5xl mt-4 max-w-3xl`} style={{ color: NAVY }}>{c.rolesTitle}</h2>
+            <p className="mt-6 text-base md:text-lg leading-relaxed max-w-3xl" style={{ color: `${INK}D9` }}>{c.rolesBody}</p>
+            <div className="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 border-t" style={{ borderColor: `${INK}26` }}>
+              {c.roles.map((r, i) => (
+                <div key={r.t} className="pt-6 pr-6 pb-6 min-w-0">
+                  <span className="font-mono text-xs" style={{ color: GOLD_DARK }}>0{i + 1}</span>
+                  <h3 className={`${display} text-xl mt-2`} style={{ color: NAVY }}>{r.t}</h3>
+                  <p className="text-sm mt-2 leading-relaxed" style={{ color: `${INK}CC` }}>{r.d}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
         {/* Lifecycle, AI advisory board, engagement models (shared with /apply) */}
         <TheCreatorApplySection lang={lang} applyHref={applyHref} />
 
@@ -71,6 +90,35 @@ export default function TheCreatorPage({ lang }: { lang: ApplyLanguage }) {
                   </li>
                 ))}
               </ul>
+            </div>
+          </div>
+        </section>
+
+        {/* Faces and proof + Trust */}
+        <section className="py-20 px-6 md:px-12 border-t" style={{ background: NAVY, color: IVORY, borderColor: `${IVORY}1F` }}>
+          <div className="max-w-6xl mx-auto">
+            <p className={mono} style={{ color: GOLD }}>{c.peopleLabel}</p>
+            <h2 className={`${display} text-3xl md:text-4xl mt-4`}>{c.peopleTitle}</h2>
+            <div className="mt-10 grid md:grid-cols-2 gap-12">
+              <div className="flex gap-6 min-w-0">
+                <img src={ivanPortrait} alt="Ivan Daza, founder of Ravolution AB" width={120} height={120} loading="lazy" className="h-[120px] w-[120px] shrink-0 object-cover" />
+                <div className="min-w-0">
+                  <h3 className={`${display} text-xl`}>Ivan Daza</h3>
+                  <p className={`${mono} mt-1`} style={{ color: GREY }}>{c.founderRole}</p>
+                  <ul className="mt-4 space-y-2 text-sm leading-relaxed" style={{ color: `${IVORY}D9` }}>
+                    {c.founderFacts.map((f) => <li key={f}>{f}</li>)}
+                  </ul>
+                  <p className="mt-4 flex flex-wrap gap-5">
+                    <a href={`/${lang}/story`} className={`${mono} border-b`} style={{ color: GOLD, borderColor: GOLD }}>{c.storyCta}</a>
+                    <a href={`/${lang}/about`} className={`${mono} border-b`} style={{ color: GOLD, borderColor: GOLD }}>{c.aboutCta}</a>
+                  </p>
+                </div>
+              </div>
+              <div className="min-w-0 border-l-2 pl-6" style={{ borderColor: GOLD }}>
+                <h3 className={`${display} text-2xl`}>{c.trustTitle}</h3>
+                <p className="mt-3 text-base leading-relaxed" style={{ color: `${IVORY}D9` }}>{c.trustBody}</p>
+                <a href="https://thecreator.ravolution.se/trust" className={`${mono} mt-5 inline-block border-b`} style={{ color: GOLD, borderColor: GOLD }}>{c.trustCta}</a>
+              </div>
             </div>
           </div>
         </section>

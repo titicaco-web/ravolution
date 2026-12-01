@@ -88,11 +88,11 @@ describe("TheCreator Apply exhibits and pricing", () => {
       assert.match(c.parallelRows[1]?.description ?? "", /369/);
       assert.ok(c.advisoryTag.length > 0);
       assert.match(c.advisoryDescription, /commitment|åtagande|compromiso/i);
-      assert.doesNotMatch(c.models[2]?.price ?? "", /cash|kontant|efectivo/i);
-      assert.equal(c.models.length, 3);
+      assert.doesNotMatch(c.models[3]?.price ?? "", /cash|kontant|efectivo/i);
+      assert.equal(c.models.length, 4);
     }
     assert.equal(theCreatorApplyCopy.en.advisoryLine, "TheCreator helps you build the company, not your AI bill.");
-    assert.equal(theCreatorApplyCopy.en.models[2]?.price, "Equity · by agreement");
+    assert.equal(theCreatorApplyCopy.en.models[3]?.price, "Equity · by agreement");
   });
 
   test("TheCreator legal links point to the approved portal destinations", () => {

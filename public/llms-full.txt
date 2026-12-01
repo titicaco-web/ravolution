@@ -43,9 +43,10 @@ Every decision, commitment and milestone is logged together with the evidence be
 
 ### Engagement models
 
+- **Discovery sprint** — 29,000 SEK fixed price · two weeks: Workspace set up from your repo or pitch deck; About 12 hours with Ravolution advisors; 1,000 SEK AI credit included (≈ $98); A go/no-go memo backed by evidence; Fully credited if you continue on Pro or a partnership
 - **Flex** — 0 SEK monthly minimum: Managed Claude & ChatGPT, cost + 20%; Start with a 1,000 SEK AI credit pack (≈ $98); Advisory 2,300 SEK/h (≈ $225), prepaid; 10 hours + 1 free: 23,000 SEK (≈ $2,253)
 - **Pro** — 9,800 SEK per month: Managed AI at cost, own AI connections; 2 advisory hours included monthly; Additional advisory 1,500 SEK/h (≈ $147); 10 hours + 1 free: 15,000 SEK (≈ $1,470)
-- **Venture partnership** — Equity · by agreement: Ravolution co-builds the venture for equity; Patent strategy and filings for your inventions; Individual approval by Ravolution; Signed partnership agreement
+- **Venture partnership** — Equity · by agreement: Fractional CTO in kind: Ravolution co-builds the venture for equity; Patent strategy and filings for your inventions; Individual approval by Ravolution; Signed partnership agreement
 
 Prices exclude VAT. USD amounts are approximate (ECB rate 26 Nov 2026) — you are charged in SEK. Unused purchased advisory hours are refundable within 45 days; unused AI credit is refundable on request. Included advisory hours expire each billing period. Equity terms require individual approval and a signed agreement. AI advisory supports, and does not replace, qualified legal, financial or security professionals.
 
@@ -74,21 +75,21 @@ Notion stores documents, Jira tracks tasks and ChatGPT answers prompts. TheCreat
 
 Flex has no monthly minimum (0 SEK), with managed AI at cost + 20% and prepaid advisory at 2,300 SEK/h (≈ $225). Pro is 9,800 SEK per month (≈ $960) with managed AI at cost and 2 advisory hours included. A Venture partnership is equity by agreement. Prices exclude VAT; you are charged in SEK.
 
-**Which AI models does TheCreator use?**
+**Which AI does TheCreator use, and is my data safe?**
 
-Claude and ChatGPT. On Flex they are managed for you at cost + 20%. On Pro they are managed at cost, or you can use your own AI connection.
-
-**Is my data used to train AI models?**
-
-No. TheCreator uses the providers' APIs, and data sent through these APIs is not used to train their models.
+Claude and ChatGPT. On Flex they are managed for you at cost + 20%. On Pro they are managed at cost, or you can use your own AI connection. Your data is not used for training: TheCreator uses the providers' APIs, and data sent through these APIs is not used to train their models. It is stored in the EU, on ISO 27001-certified infrastructure. The Trust page at thecreator.ravolution.se/trust lists every supplier, its certifications and location, and the AI providers. Sensitive projects can use EU-hosted or self-hosted open-weight models such as Mistral or Llama.
 
 **Does Ravolution invest cash?**
 
 No. Ravolution makes no cash investments. In a Venture partnership Ravolution invests build, product, IP and patents, brand and go-to-market in exchange for equity.
 
-**How do investors use TheCreator?**
+**What is the Discovery sprint?**
 
-Investors get verified progress from portfolio companies: milestones, decisions and data-room material backed by evidence in the Trust Ledger, instead of self-reported updates.
+A fixed-price, two-week start: 29,000 SEK excl. VAT (≈ $2,841). We set up your workspace from your repository or pitch deck, take the idea through Imagine and Validate with about 12 hours of Ravolution advisory and a 1,000 SEK AI credit, and hand you a go/no-go memo backed by evidence. The full price is credited if you continue on Pro or a Venture partnership.
+
+**Is TheCreator outsourcing?**
+
+No. You lead the company. AI agents do the work within your rules and budget, and Ravolution's advisors review and co-build — a fractional CTO in kind. Nothing is handed to an anonymous team, and every action is logged.
 
 **How do I get access?**
 

@@ -36,6 +36,19 @@ type PageCopy = {
   faqs: readonly Faq[];
   closingTitle: string;
   closingBody: string;
+  rolesLabel: string;
+  rolesTitle: string;
+  rolesBody: string;
+  roles: readonly { t: string; d: string }[];
+  peopleLabel: string;
+  peopleTitle: string;
+  founderRole: string;
+  founderFacts: readonly string[];
+  storyCta: string;
+  aboutCta: string;
+  trustTitle: string;
+  trustBody: string;
+  trustCta: string;
 };
 
 export const theCreatorPageCopy: Record<ApplyLanguage, PageCopy> = {
@@ -71,14 +84,36 @@ export const theCreatorPageCopy: Record<ApplyLanguage, PageCopy> = {
       { q: "What is a founder operating system?", a: "A founder operating system is one workspace where a startup runs strategy, product, decisions, growth and fundraising together. TheCreator gates each stage — Imagine, Validate, Build, Launch, Grow, Scale — by evidence, with fundraising and IP protection running in parallel." },
       { q: "How is TheCreator different from Notion, Jira or ChatGPT?", a: "Notion stores documents, Jira tracks tasks and ChatGPT answers prompts. TheCreator connects them to the venture lifecycle: decisions and commitments are logged against evidence, an AI advisory board reviews plans, and the investor data room stays current as the company is built." },
       { q: "What does TheCreator cost?", a: "Flex has no monthly minimum (0 SEK), with managed AI at cost + 20% and prepaid advisory at 2,300 SEK/h (≈ $225). Pro is 9,800 SEK per month (≈ $960) with managed AI at cost and 2 advisory hours included. A Venture partnership is equity by agreement. Prices exclude VAT; you are charged in SEK." },
-      { q: "Which AI models does TheCreator use?", a: "Claude and ChatGPT. On Flex they are managed for you at cost + 20%. On Pro they are managed at cost, or you can use your own AI connection." },
-      { q: "Is my data used to train AI models?", a: "No. TheCreator uses the providers' APIs, and data sent through these APIs is not used to train their models." },
+      { q: "Which AI does TheCreator use, and is my data safe?", a: "Claude and ChatGPT. On Flex they are managed for you at cost + 20%. On Pro they are managed at cost, or you can use your own AI connection. Your data is not used for training: TheCreator uses the providers' APIs, and data sent through these APIs is not used to train their models. It is stored in the EU, on ISO 27001-certified infrastructure. The Trust page at thecreator.ravolution.se/trust lists every supplier, its certifications and location, and the AI providers. Sensitive projects can use EU-hosted or self-hosted open-weight models such as Mistral or Llama." },
       { q: "Does Ravolution invest cash?", a: "No. Ravolution makes no cash investments. In a Venture partnership Ravolution invests build, product, IP and patents, brand and go-to-market in exchange for equity." },
-      { q: "How do investors use TheCreator?", a: "Investors get verified progress from portfolio companies: milestones, decisions and data-room material backed by evidence in the Trust Ledger, instead of self-reported updates." },
+      { q: "What is the Discovery sprint?", a: "A fixed-price, two-week start: 29,000 SEK excl. VAT (≈ $2,841). We set up your workspace from your repository or pitch deck, take the idea through Imagine and Validate with about 12 hours of Ravolution advisory and a 1,000 SEK AI credit, and hand you a go/no-go memo backed by evidence. The full price is credited if you continue on Pro or a Venture partnership." },
+      { q: "Is TheCreator outsourcing?", a: "No. You lead the company. AI agents do the work within your rules and budget, and Ravolution's advisors review and co-build — a fractional CTO in kind. Nothing is handed to an anonymous team, and every action is logged." },
       { q: "How do I get access?", a: "Apply through Ravolution's application page. Access is by invitation: once your application is approved you receive an invite and log in at thecreator.ravolution.se." },
     ],
     closingTitle: "Build the company, not the AI bill.",
     closingBody: "Apply, get your invitation, and run the whole venture in one system.",
+    rolesLabel: "Who does what",
+    rolesTitle: "TheCreator is not outsourcing.",
+    rolesBody: "You lead the company. AI agents build, research and report inside your rules and budget. Ravolution's advisors review the work and co-build where it matters. Every step is gated by evidence, every commitment is logged, and every project is built to the Ravolution Build Standard: ISO 27001-aligned security, GDPR by design, on ISO 27001-certified infrastructure. Start with a two-week Discovery sprint and test the idea before you invest in the build.",
+    roles: [
+      { t: "You", d: "Lead the company. You set the goals, the rules and the budget, and make the calls that matter." },
+      { t: "AI agents", d: "Build, research and report every day — only within the authority and budget you approve." },
+      { t: "Ravolution advisors", d: "Review the work, challenge the plan and co-build where it matters. Your fractional CTO in kind." },
+      { t: "Nobody else", d: "No anonymous team and no black box. Every action is logged in your workspace." },
+    ],
+    peopleLabel: "Faces and proof",
+    peopleTitle: "Built by people who ship — and log it",
+    founderRole: "Founder, Ravolution AB",
+    founderFacts: [
+      "Has coded since 1981 and built platforms since 1998 — intranets, democracy platforms, CRM and trading systems.",
+      "Inventor behind 28 patents and 369 claims.",
+      "Built Sweden's largest operation returning long-term unemployed people to work (Jobbfabriken, Blatteförmedlingen).",
+    ],
+    storyCta: "Read the story",
+    aboutCta: "About Ravolution",
+    trustTitle: "Evidence, not badges",
+    trustBody: "The Trust page shows where your data is stored, every supplier with its published certifications, the AI providers and our data processing agreement.",
+    trustCta: "See the Trust page →",
   },
   sv: {
     title: "TheCreator — Operativsystem för grundare | Ravolution AB",
@@ -112,14 +147,36 @@ export const theCreatorPageCopy: Record<ApplyLanguage, PageCopy> = {
       { q: "Vad är ett operativsystem för grundare?", a: "Ett operativsystem för grundare är en arbetsyta där ett startupbolag driver strategi, produkt, beslut, tillväxt och kapitalanskaffning tillsammans. TheCreator styr varje fas — Föreställ, Validera, Bygg, Lansera, Väx, Skala — med evidens, med kapitalanskaffning och IP-skydd parallellt." },
       { q: "Hur skiljer sig TheCreator från Notion, Jira eller ChatGPT?", a: "Notion lagrar dokument, Jira följer uppgifter och ChatGPT svarar på frågor. TheCreator kopplar ihop dem med företagets livscykel: beslut och åtaganden loggas mot evidens, en AI-rådgivningsgrupp granskar planer och investerardatarummet hålls aktuellt medan bolaget byggs." },
       { q: "Vad kostar TheCreator?", a: "Flex har ingen månadsavgift (0 SEK), med hanterad AI till kostnad + 20 % och förskottsbetald rådgivning för 2 300 SEK/h (≈ 225 USD). Pro kostar 9 800 SEK per månad (≈ 960 USD) med hanterad AI till självkostnad och 2 rådgivningstimmar. Venture-partnerskap är ägarandel enligt avtal. Priser exkl. moms; du debiteras i SEK." },
-      { q: "Vilka AI-modeller använder TheCreator?", a: "Claude och ChatGPT. Med Flex hanteras de åt dig till kostnad + 20 %. Med Pro hanteras de till självkostnad, eller så använder du din egen AI-anslutning." },
-      { q: "Används min data för att träna AI-modeller?", a: "Nej. TheCreator använder leverantörernas API:er, och data som skickas via dessa API:er används inte för att träna deras modeller." },
+      { q: "Vilken AI använder TheCreator, och är min data säker?", a: "Claude och ChatGPT. Med Flex hanteras de åt dig till kostnad + 20 %. Med Pro hanteras de till självkostnad, eller så använder du din egen AI-anslutning. Din data används inte för träning: TheCreator använder leverantörernas API:er, och data som skickas via dessa API:er används inte för att träna deras modeller. Den lagras i EU, på ISO 27001-certifierad infrastruktur. Trust-sidan på thecreator.ravolution.se/trust listar varje leverantör, dess certifieringar och plats samt AI-leverantörerna. Känsliga projekt kan använda EU-hostade eller egna open-weight-modeller som Mistral eller Llama." },
       { q: "Investerar Ravolution kontanter?", a: "Nej. Ravolution gör inga kontanta investeringar. I ett venture-partnerskap investerar Ravolution utveckling, produkt, IP och patent, varumärke och go-to-market mot ägarandel." },
-      { q: "Hur använder investerare TheCreator?", a: "Investerare får verifierade framsteg från portföljbolag: milstolpar, beslut och datarumsmaterial med evidens i Trust Ledger, i stället för egenrapporterade uppdateringar." },
+      { q: "Vad är Discovery-sprinten?", a: "En start till fast pris på två veckor: 29 000 SEK exkl. moms (≈ 2 841 USD). Vi sätter upp din arbetsyta från ditt repo eller din pitch deck, tar idén genom Imagine och Validate med cirka 12 timmars rådgivning från Ravolution och en AI-kredit på 1 000 SEK, och lämnar ett go/no-go-PM grundat på evidens. Hela beloppet räknas av om du fortsätter på Pro eller i ett Venture-partnerskap." },
+      { q: "Är TheCreator outsourcing?", a: "Nej. Du leder bolaget. AI-agenter gör jobbet inom dina regler och din budget, och Ravolutions rådgivare granskar och bygger med — en fraktionerad CTO in kind. Inget lämnas till ett anonymt team, och varje handling loggas." },
       { q: "Hur får jag tillgång?", a: "Ansök via Ravolutions ansökningssida. Tillgång sker på inbjudan: när din ansökan är godkänd får du en inbjudan och loggar in på thecreator.ravolution.se." },
     ],
     closingTitle: "Bygg företaget, inte AI-fakturan.",
     closingBody: "Ansök, få din inbjudan och driv hela företaget i ett system.",
+    rolesLabel: "Vem gör vad",
+    rolesTitle: "TheCreator är inte outsourcing.",
+    rolesBody: "Du leder bolaget. AI-agenter bygger, researchar och rapporterar inom dina regler och din budget. Ravolutions rådgivare granskar arbetet och bygger med där det gör skillnad. Varje steg kräver evidens, varje åtagande loggas och varje projekt byggs enligt Ravolution Build Standard: säkerhet i linje med ISO 27001, GDPR från start, på ISO 27001-certifierad infrastruktur. Börja med en Discovery-sprint på två veckor och testa idén innan du investerar i bygget.",
+    roles: [
+      { t: "Du", d: "Leder bolaget. Du sätter målen, reglerna och budgeten och fattar de beslut som spelar roll." },
+      { t: "AI-agenter", d: "Bygger, researchar och rapporterar varje dag — bara inom det mandat och den budget du godkänt." },
+      { t: "Ravolutions rådgivare", d: "Granskar arbetet, utmanar planen och bygger med där det gör skillnad. Din fraktionerade CTO in kind." },
+      { t: "Ingen annan", d: "Inget anonymt team och ingen svart låda. Varje handling loggas i din arbetsyta." },
+    ],
+    peopleLabel: "Ansikten och bevis",
+    peopleTitle: "Byggt av människor som levererar — och loggar det",
+    founderRole: "Grundare, Ravolution AB",
+    founderFacts: [
+      "Har programmerat sedan 1981 och byggt plattformar sedan 1998 — intranät, demokratiplattformar, CRM och tradingsystem.",
+      "Uppfinnare bakom 28 patent och 369 patentkrav.",
+      "Byggde Sveriges största verksamhet för att få långtidsarbetslösa i arbete (Jobbfabriken, Blatteförmedlingen).",
+    ],
+    storyCta: "Läs historien",
+    aboutCta: "Om Ravolution",
+    trustTitle: "Bevis, inte märken",
+    trustBody: "Trust-sidan visar var din data lagras, varje leverantör med deras publicerade certifieringar, AI-leverantörerna och vårt personuppgiftsbiträdesavtal.",
+    trustCta: "Se Trust-sidan →",
   },
   es: {
     title: "TheCreator — Sistema operativo del fundador | Ravolution AB",
@@ -153,14 +210,36 @@ export const theCreatorPageCopy: Record<ApplyLanguage, PageCopy> = {
       { q: "¿Qué es un sistema operativo del fundador?", a: "Un sistema operativo del fundador es un único espacio donde una startup gestiona estrategia, producto, decisiones, crecimiento y captación de fondos. TheCreator guía cada fase — Imagina, Valida, Construye, Lanza, Crece, Escala — con evidencias, con captación y protección de PI en paralelo." },
       { q: "¿En qué se diferencia TheCreator de Notion, Jira o ChatGPT?", a: "Notion guarda documentos, Jira sigue tareas y ChatGPT responde preguntas. TheCreator los conecta con el ciclo de vida de la empresa: decisiones y compromisos se registran con evidencias, un consejo asesor de IA revisa los planes y la sala de datos se mantiene al día mientras se construye la empresa." },
       { q: "¿Cuánto cuesta TheCreator?", a: "Flex no tiene mínimo mensual (0 SEK), con IA gestionada a coste + 20 % y asesoría prepagada a 2.300 SEK/h (≈ 225 USD). Pro cuesta 9.800 SEK al mes (≈ 960 USD) con IA gestionada a coste y 2 horas de asesoría incluidas. La asociación Venture es participación según acuerdo. Precios sin IVA; se cobra en SEK." },
-      { q: "¿Qué modelos de IA usa TheCreator?", a: "Claude y ChatGPT. En Flex se gestionan por ti a coste + 20 %. En Pro se gestionan a coste, o puedes usar tu propia conexión de IA." },
-      { q: "¿Se usan mis datos para entrenar modelos de IA?", a: "No. TheCreator usa las API de los proveedores, y los datos enviados a través de estas API no se usan para entrenar sus modelos." },
+      { q: "¿Qué IA usa TheCreator y están seguros mis datos?", a: "Claude y ChatGPT. En Flex se gestionan por ti a coste + 20 %. En Pro se gestionan a coste, o puedes usar tu propia conexión de IA. Tus datos no se usan para entrenar: TheCreator usa las API de los proveedores, y los datos enviados a través de estas API no se usan para entrenar sus modelos. Se guardan en la UE, sobre infraestructura certificada ISO 27001. La página Trust en thecreator.ravolution.se/trust lista cada proveedor, sus certificaciones y ubicación, y los proveedores de IA. Los proyectos sensibles pueden usar modelos open-weight alojados en la UE o propios, como Mistral o Llama." },
       { q: "¿Ravolution invierte efectivo?", a: "No. Ravolution no realiza inversiones en efectivo. En una asociación Venture, Ravolution invierte desarrollo, producto, PI y patentes, marca y salida al mercado a cambio de participación." },
-      { q: "¿Cómo usan TheCreator los inversores?", a: "Los inversores reciben progreso verificado de las empresas de su cartera: hitos, decisiones y material de la sala de datos respaldados por evidencias en el Trust Ledger, en lugar de informes autodeclarados." },
+      { q: "¿Qué es el sprint de descubrimiento?", a: "Un inicio de precio fijo y dos semanas: 29.000 SEK sin IVA (≈ 2.841 USD). Configuramos tu espacio de trabajo desde tu repositorio o pitch deck, llevamos la idea por Imagine y Validate con unas 12 horas de asesoría de Ravolution y un crédito de IA de 1.000 SEK, y te entregamos un memorando go/no-go basado en evidencia. El precio se descuenta íntegramente si continúas en Pro o en una alianza empresarial." },
+      { q: "¿TheCreator es outsourcing?", a: "No. Tú lideras la empresa. Los agentes de IA hacen el trabajo dentro de tus reglas y tu presupuesto, y los asesores de Ravolution revisan y construyen contigo — un CTO fraccional en especie. Nada se entrega a un equipo anónimo y cada acción queda registrada." },
       { q: "¿Cómo obtengo acceso?", a: "Solicítalo en la página de solicitud de Ravolution. El acceso es por invitación: cuando se aprueba tu solicitud recibes una invitación e inicias sesión en thecreator.ravolution.se." },
     ],
     closingTitle: "Construye la empresa, no la factura de IA.",
     closingBody: "Solicita, recibe tu invitación y gestiona toda la empresa en un solo sistema.",
+    rolesLabel: "Quién hace qué",
+    rolesTitle: "TheCreator no es outsourcing.",
+    rolesBody: "Tú lideras la empresa. Los agentes de IA construyen, investigan e informan dentro de tus reglas y tu presupuesto. Los asesores de Ravolution revisan el trabajo y construyen contigo donde importa. Cada paso exige evidencia, cada compromiso queda registrado y cada proyecto se construye según el Ravolution Build Standard: seguridad alineada con ISO 27001, RGPD desde el diseño, sobre infraestructura certificada ISO 27001. Empieza con un sprint de descubrimiento de dos semanas y pon a prueba la idea antes de invertir en construirla.",
+    roles: [
+      { t: "Tú", d: "Lideras la empresa. Fijas los objetivos, las reglas y el presupuesto, y tomas las decisiones que importan." },
+      { t: "Agentes de IA", d: "Construyen, investigan e informan cada día — solo dentro del mandato y el presupuesto que apruebas." },
+      { t: "Asesores de Ravolution", d: "Revisan el trabajo, cuestionan el plan y construyen contigo donde importa. Tu CTO fraccional en especie." },
+      { t: "Nadie más", d: "Ningún equipo anónimo, ninguna caja negra. Cada acción queda registrada en tu espacio de trabajo." },
+    ],
+    peopleLabel: "Caras y pruebas",
+    peopleTitle: "Construido por personas que entregan — y lo registran",
+    founderRole: "Fundador, Ravolution AB",
+    founderFacts: [
+      "Programa desde 1981 y construye plataformas desde 1998 — intranets, plataformas de democracia, CRM y sistemas de trading.",
+      "Inventor de 28 patentes y 369 reivindicaciones.",
+      "Construyó la mayor operación de Suecia para devolver al trabajo a desempleados de larga duración (Jobbfabriken, Blatteförmedlingen).",
+    ],
+    storyCta: "Lee la historia",
+    aboutCta: "Sobre Ravolution",
+    trustTitle: "Pruebas, no sellos",
+    trustBody: "La página Trust muestra dónde se guardan tus datos, cada proveedor con sus certificaciones publicadas, los proveedores de IA y nuestro acuerdo de encargo de tratamiento.",
+    trustCta: "Ver la página Trust →",
   },
 };
 
