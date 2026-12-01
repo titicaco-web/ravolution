@@ -12,3 +12,5 @@
 - Project registry URLs must be HTTPS `*.ravolution.se` (DB CHECK + `isAllowedProjectUrl`); cross-portal SSO stays pending per `docs/network/README.md`. Why: no open redirects or shared cookies across subdomains.
 - TheCreator public page copy lives in `src/components/thecreator/thecreator-page-copy.ts` and reuses `thecreator-apply-copy.ts` for lifecycle/pricing; `public/llms-full.txt` is generated from these via `bun run scripts/build-llms-full.ts` (rerun after copy changes). Why: page, JSON-LD, FAQ and AI files never diverge.
 - Ravolution makes no cash investments (owner decision): copy, JSON-LD and AI files say build/IP/brand/go-to-market for equity; `thecreator-seo.test.ts` guards llms files. Why: avoid false investment claims.
+
+- Every change follows the Ravolution Build Standard (`docs/BUILD_STANDARD.md`): ISO 27001-aligned security, GDPR, AWS Well-Architected principles and measurable quality. Never claim a certification we do not hold. Why: one standard for people and agents across all projects.
