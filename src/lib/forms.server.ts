@@ -186,6 +186,12 @@ export const FORM_CONFIG: Record<string, FormConfig> = {
     to: () => [IVAN],
     required: ["name", "email", "idea"],
   },
+  "cou-payment-received": {
+    title: (f) => `ClassOfUnicorns payment — ${s(f, "name")} (${s(f, "equityShare")} model)`,
+    subject: (f) => `ClassOfUnicorns payment ${s(f, "status")} — ${s(f, "name")}`,
+    from: "ClassOfUnicorns <onboarding@resend.dev>",
+    to: () => [IVAN],
+  },
   "send-angel-brief": {
     title: (f) => `Angel Brief from ${s(f, "name")}${suffix(f, "company")}`,
     subject: (f) =>

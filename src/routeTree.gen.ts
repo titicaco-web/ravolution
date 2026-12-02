@@ -84,6 +84,7 @@ import { Route as SvSaljpartnerRouteImport } from './routes/sv/saljpartner'
 import { Route as SvTjansterRouteImport } from './routes/sv/tjanster'
 import { Route as LangBizmeetIndexRouteImport } from './routes/$lang/bizmeet/index'
 import { Route as LangBizmeetDemoRouteImport } from './routes/$lang/bizmeet/demo'
+import { Route as LangClassofunicornsAcceptedRouteImport } from './routes/$lang/classofunicorns_.accepted'
 import { Route as LangEyehealthintelIndexRouteImport } from './routes/$lang/eyehealthintel/index'
 import { Route as LangEyehealthintelMarketOpportunityRouteImport } from './routes/$lang/eyehealthintel/market-opportunity'
 import { Route as LangGyrocraftIndexRouteImport } from './routes/$lang/gyrocraft/index'
@@ -100,6 +101,7 @@ import { Route as LangVenturesPratisRouteImport } from './routes/$lang/ventures/
 import { Route as AuthenticatedNetworkAdminRouteImport } from './routes/_authenticated/network_.admin'
 import { Route as EnPublicationsIndexRouteImport } from './routes/en/publications/index'
 import { Route as EnPublicationsHandbokForEntreprenorerRouteImport } from './routes/en/publications/handbok-for-entreprenorer'
+import { Route as ApiPublicPaymentsWebhookRouteImport } from './routes/api/public/payments/webhook'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -483,6 +485,12 @@ const LangBizmeetDemoRoute = LangBizmeetDemoRouteImport.update({
   path: '/$lang/bizmeet/demo',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LangClassofunicornsAcceptedRoute =
+  LangClassofunicornsAcceptedRouteImport.update({
+    id: '/$lang/classofunicorns_/accepted',
+    path: '/$lang/classofunicorns/accepted',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const LangEyehealthintelIndexRoute = LangEyehealthintelIndexRouteImport.update({
   id: '/$lang/eyehealthintel/',
   path: '/$lang/eyehealthintel/',
@@ -567,6 +575,12 @@ const EnPublicationsHandbokForEntreprenorerRoute =
     path: '/en/publications/handbok-for-entreprenorer',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ApiPublicPaymentsWebhookRoute =
+  ApiPublicPaymentsWebhookRouteImport.update({
+    id: '/api/public/payments/webhook',
+    path: '/api/public/payments/webhook',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -642,6 +656,7 @@ export interface FileRoutesByFullPath {
   '/bizmeet/': typeof BizmeetIndexRoute
   '/pikpcash/': typeof PikpcashIndexRoute
   '/$lang/bizmeet/demo': typeof LangBizmeetDemoRoute
+  '/$lang/classofunicorns/accepted': typeof LangClassofunicornsAcceptedRoute
   '/$lang/eyehealthintel/market-opportunity': typeof LangEyehealthintelMarketOpportunityRoute
   '/$lang/gyrocraft/about': typeof LangGyrocraftAboutRoute
   '/$lang/gyrocraft/acquisition': typeof LangGyrocraftAcquisitionRoute
@@ -659,6 +674,7 @@ export interface FileRoutesByFullPath {
   '/$lang/journal/': typeof LangJournalIndexRoute
   '/$lang/pikpcash/': typeof LangPikpcashIndexRoute
   '/en/publications/': typeof EnPublicationsIndexRoute
+  '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -734,6 +750,7 @@ export interface FileRoutesByTo {
   '/bizmeet': typeof BizmeetIndexRoute
   '/pikpcash': typeof PikpcashIndexRoute
   '/$lang/bizmeet/demo': typeof LangBizmeetDemoRoute
+  '/$lang/classofunicorns/accepted': typeof LangClassofunicornsAcceptedRoute
   '/$lang/eyehealthintel/market-opportunity': typeof LangEyehealthintelMarketOpportunityRoute
   '/$lang/gyrocraft/about': typeof LangGyrocraftAboutRoute
   '/$lang/gyrocraft/acquisition': typeof LangGyrocraftAcquisitionRoute
@@ -751,6 +768,7 @@ export interface FileRoutesByTo {
   '/$lang/journal': typeof LangJournalIndexRoute
   '/$lang/pikpcash': typeof LangPikpcashIndexRoute
   '/en/publications': typeof EnPublicationsIndexRoute
+  '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -828,6 +846,7 @@ export interface FileRoutesById {
   '/bizmeet/': typeof BizmeetIndexRoute
   '/pikpcash/': typeof PikpcashIndexRoute
   '/$lang/bizmeet/demo': typeof LangBizmeetDemoRoute
+  '/$lang/classofunicorns_/accepted': typeof LangClassofunicornsAcceptedRoute
   '/$lang/eyehealthintel/market-opportunity': typeof LangEyehealthintelMarketOpportunityRoute
   '/$lang/gyrocraft/about': typeof LangGyrocraftAboutRoute
   '/$lang/gyrocraft/acquisition': typeof LangGyrocraftAcquisitionRoute
@@ -845,6 +864,7 @@ export interface FileRoutesById {
   '/$lang/journal/': typeof LangJournalIndexRoute
   '/$lang/pikpcash/': typeof LangPikpcashIndexRoute
   '/en/publications/': typeof EnPublicationsIndexRoute
+  '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -922,6 +942,7 @@ export interface FileRouteTypes {
     | '/bizmeet/'
     | '/pikpcash/'
     | '/$lang/bizmeet/demo'
+    | '/$lang/classofunicorns/accepted'
     | '/$lang/eyehealthintel/market-opportunity'
     | '/$lang/gyrocraft/about'
     | '/$lang/gyrocraft/acquisition'
@@ -939,6 +960,7 @@ export interface FileRouteTypes {
     | '/$lang/journal/'
     | '/$lang/pikpcash/'
     | '/en/publications/'
+    | '/api/public/payments/webhook'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -1014,6 +1036,7 @@ export interface FileRouteTypes {
     | '/bizmeet'
     | '/pikpcash'
     | '/$lang/bizmeet/demo'
+    | '/$lang/classofunicorns/accepted'
     | '/$lang/eyehealthintel/market-opportunity'
     | '/$lang/gyrocraft/about'
     | '/$lang/gyrocraft/acquisition'
@@ -1031,6 +1054,7 @@ export interface FileRouteTypes {
     | '/$lang/journal'
     | '/$lang/pikpcash'
     | '/en/publications'
+    | '/api/public/payments/webhook'
   id:
     | '__root__'
     | '/'
@@ -1107,6 +1131,7 @@ export interface FileRouteTypes {
     | '/bizmeet/'
     | '/pikpcash/'
     | '/$lang/bizmeet/demo'
+    | '/$lang/classofunicorns_/accepted'
     | '/$lang/eyehealthintel/market-opportunity'
     | '/$lang/gyrocraft/about'
     | '/$lang/gyrocraft/acquisition'
@@ -1124,6 +1149,7 @@ export interface FileRouteTypes {
     | '/$lang/journal/'
     | '/$lang/pikpcash/'
     | '/en/publications/'
+    | '/api/public/payments/webhook'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -1200,6 +1226,7 @@ export interface RootRouteChildren {
   BizmeetIndexRoute: typeof BizmeetIndexRoute
   PikpcashIndexRoute: typeof PikpcashIndexRoute
   LangBizmeetDemoRoute: typeof LangBizmeetDemoRoute
+  LangClassofunicornsAcceptedRoute: typeof LangClassofunicornsAcceptedRoute
   LangEyehealthintelMarketOpportunityRoute: typeof LangEyehealthintelMarketOpportunityRoute
   LangGyrocraftAboutRoute: typeof LangGyrocraftAboutRoute
   LangGyrocraftAcquisitionRoute: typeof LangGyrocraftAcquisitionRoute
@@ -1216,6 +1243,7 @@ export interface RootRouteChildren {
   LangJournalIndexRoute: typeof LangJournalIndexRoute
   LangPikpcashIndexRoute: typeof LangPikpcashIndexRoute
   EnPublicationsIndexRoute: typeof EnPublicationsIndexRoute
+  ApiPublicPaymentsWebhookRoute: typeof ApiPublicPaymentsWebhookRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -1745,6 +1773,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LangBizmeetDemoRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/$lang/classofunicorns_/accepted': {
+      id: '/$lang/classofunicorns_/accepted'
+      path: '/$lang/classofunicorns/accepted'
+      fullPath: '/$lang/classofunicorns/accepted'
+      preLoaderRoute: typeof LangClassofunicornsAcceptedRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/$lang/eyehealthintel/': {
       id: '/$lang/eyehealthintel/'
       path: '/$lang/eyehealthintel'
@@ -1857,6 +1892,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EnPublicationsHandbokForEntreprenorerRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/payments/webhook': {
+      id: '/api/public/payments/webhook'
+      path: '/api/public/payments/webhook'
+      fullPath: '/api/public/payments/webhook'
+      preLoaderRoute: typeof ApiPublicPaymentsWebhookRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -1950,6 +1992,7 @@ const rootRouteChildren: RootRouteChildren = {
   BizmeetIndexRoute: BizmeetIndexRoute,
   PikpcashIndexRoute: PikpcashIndexRoute,
   LangBizmeetDemoRoute: LangBizmeetDemoRoute,
+  LangClassofunicornsAcceptedRoute: LangClassofunicornsAcceptedRoute,
   LangEyehealthintelMarketOpportunityRoute:
     LangEyehealthintelMarketOpportunityRoute,
   LangGyrocraftAboutRoute: LangGyrocraftAboutRoute,
@@ -1968,6 +2011,7 @@ const rootRouteChildren: RootRouteChildren = {
   LangJournalIndexRoute: LangJournalIndexRoute,
   LangPikpcashIndexRoute: LangPikpcashIndexRoute,
   EnPublicationsIndexRoute: EnPublicationsIndexRoute,
+  ApiPublicPaymentsWebhookRoute: ApiPublicPaymentsWebhookRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

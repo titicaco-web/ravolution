@@ -41,7 +41,7 @@ export const COU_STEPS = [
   { tag: "Step 7 · Grow", h: "Weekly metrics, decisions, promised vs delivered", gate: "ongoing, logged in the Trust Ledger.", lesson: "running the company." },
 ] as const;
 
-/** Shown only after acceptance (not on the public page). */
+/** Shown only after acceptance (not on the public page). Checkout prices: src/lib/cou-pricing.ts. */
 export const COU_MODELS = [
   { share: 10, start: 39000, monthly: 14900, aiIncluded: 4900 },
   { share: 5, start: 89000, monthly: 14900, aiIncluded: 4900 },
