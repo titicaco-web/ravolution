@@ -11,6 +11,18 @@ export const submitFormFn = createServerFn({ method: "POST" })
   .inputValidator((input: unknown) => submitSchema.parse(input))
   .handler(async ({ data }) => {
     const { deliverForm } = await import("./forms.server");
+    if (data.form === "send-classofunicorns-application") {
+      // Stored for review in TheCreator; the email below is the backup notification.
+      const { storeSchoolApplication } = await import("./school-applications.server");
+      const f = data.fields;
+      const str = (k: string) => (typeof f[k] === "string" ? (f[k] as string) : "");
+      try {
+        await storeSchoolApplication({ name: str("name"), email: str("email"), idea: str("idea"), link: str("link") });
+      } catch (err) {
+        if (err instanceof Error && /Too many applications/.test(err.message)) throw err;
+        console.error("Storing ClassOfUnicorns application failed; email still sent:", err);
+      }
+    }
     await deliverForm(data.form, data.fields);
     return { success: true } as const;
   });
