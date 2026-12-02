@@ -6,6 +6,19 @@ const sek = (minor: number | null | undefined) => `${((minor ?? 0) / 100).toLoca
 
 async function notifyOwner(session: any, env: StripeEnv, status: string) {
   const m = session.metadata ?? {};
+  if (m.programme === "thecreator") {
+    await deliverForm("thecreator-payment-received", {
+      name: m.student_name || session.customer_details?.name || "",
+      email: session.customer_details?.email || "",
+      company: m.company || "",
+      offer: m.offer || "",
+      amountPaidToday: sek(session.amount_total),
+      status,
+      environment: env === "live" ? "live" : "test",
+      checkoutSession: session.id,
+    });
+    return;
+  }
   if (m.programme !== "classofunicorns") return;
   await deliverForm("cou-payment-received", {
     name: m.student_name || session.customer_details?.name || "",

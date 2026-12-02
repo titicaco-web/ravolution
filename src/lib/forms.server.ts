@@ -186,11 +186,37 @@ export const FORM_CONFIG: Record<string, FormConfig> = {
     to: () => [IVAN],
     required: ["name", "email", "idea"],
   },
+  "thecreator-payment-received": {
+    title: (f) => `TheCreator payment — ${s(f, "name")} (${s(f, "offer")})`,
+    subject: (f) => `TheCreator ${s(f, "offer")} payment ${s(f, "status")} — ${s(f, "name")}`,
+    from: "TheCreator <onboarding@resend.dev>",
+    to: () => [IVAN],
+  },
   "cou-payment-received": {
     title: (f) => `ClassOfUnicorns payment — ${s(f, "name")} (${s(f, "equityShare")} model)`,
     subject: (f) => `ClassOfUnicorns payment ${s(f, "status")} — ${s(f, "name")}`,
     from: "ClassOfUnicorns <onboarding@resend.dev>",
     to: () => [IVAN],
+    confirmation: (f) =>
+      s(f, "email") && s(f, "status").startsWith("paid")
+        ? {
+            subject: "Welcome to ClassOfUnicorns — next steps",
+            from: "ClassOfUnicorns <onboarding@resend.dev>",
+            bcc: [IVAN],
+            html: `<div style="font-family:Arial,sans-serif;color:#081426;max-width:560px;">
+<p style="font-family:monospace;letter-spacing:.16em;text-transform:uppercase;color:#7C633D;font-size:12px;">ClassOfUnicorns · Ravolution AB</p>
+<h1 style="font-size:26px;">Welcome to the class, ${escapeHtml(s(f, "name"))}.</h1>
+<p>Your payment for the ${escapeHtml(s(f, "equityShare"))} equity model is received. A receipt comes separately.</p>
+<p><strong>Next steps</strong></p>
+<ol>
+<li>Within two working days we activate you and your case in TheCreator, the Founder Operating System.</li>
+<li>You get your sign-in invitation and the semester plan for the 8 steps.</li>
+<li>Your equity agreement (if any) is sent for signature before work starts.</li>
+</ol>
+<p>Questions: <a href="mailto:ivan.daza@ravolution.se" style="color:#7C633D;">ivan.daza@ravolution.se</a></p>
+<p>Ivan Daza<br/>Ravolution AB, Stockholm</p></div>`,
+          }
+        : null,
   },
   "send-angel-brief": {
     title: (f) => `Angel Brief from ${s(f, "name")}${suffix(f, "company")}`,

@@ -69,7 +69,7 @@ export default function TheCreatorPage({ lang }: { lang: ApplyLanguage }) {
         </section>
 
         {/* Lifecycle, AI advisory board, engagement models (shared with /apply) */}
-        <TheCreatorApplySection lang={lang} applyHref={applyHref} />
+        <TheCreatorApplySection lang={lang} applyHref={applyHref} checkout />
 
         {/* Evidence + onboarding */}
         <section className="py-20 px-6 md:px-12" style={{ background: NAVY, color: IVORY }}>

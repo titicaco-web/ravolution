@@ -7,7 +7,10 @@
  */
 
 import type { ApplyLanguage } from "./apply-copy";
+import { useEffect, useState } from "react";
 import { formatApproxUsd, theCreatorApplyCopy } from "./thecreator-apply-copy";
+import TheCreatorBuy, { buyLabel, doneLabel } from "./TheCreatorBuy";
+import { OFFER_BY_MODEL_INDEX, type TheCreatorOfferId } from "@/lib/thecreator-pricing";
 
 const INK = "#081426";
 const NAVY = "#0F2747";
@@ -22,7 +25,10 @@ export default function TheCreatorApplySection({
   lang,
   applyHref = "#form",
   readMoreHref,
+  checkout = false,
 }: {
+  /** Show "Buy now" on the Discovery sprint and Pro cards (TheCreator page only). */
+  checkout?: boolean;
   lang: ApplyLanguage;
   /** Where "Apply for TheCreator" points; defaults to the form on /apply. */
   applyHref?: string;
@@ -30,6 +36,11 @@ export default function TheCreatorApplySection({
   readMoreHref?: string;
 }) {
   const c = theCreatorApplyCopy[lang];
+  const [buying, setBuying] = useState<TheCreatorOfferId | null>(null);
+  const [paid, setPaid] = useState(false);
+  useEffect(() => {
+    if (checkout) setPaid(new URLSearchParams(window.location.search).has("paid"));
+  }, [checkout]);
 
   return (
     <section
@@ -133,7 +144,7 @@ export default function TheCreatorApplySection({
             {c.engagementExhibit} <span className="ml-3 normal-case tracking-normal text-[15px] font-semibold" style={{ color: IVORY }}>{c.engagementTitle}</span>
           </p>
           <div className="mt-6 grid md:grid-cols-3 gap-4">
-            {c.models.map((m) => (
+            {c.models.map((m, i) => (
               <div
                 key={m.name}
                 className="flex min-w-0 flex-col border p-6"
@@ -155,9 +166,23 @@ export default function TheCreatorApplySection({
                     <li key={line} className="text-sm leading-relaxed break-words" style={{ color: `${IVORY}BF` }}>{line}</li>
                   ))}
                 </ul>
+                {checkout && OFFER_BY_MODEL_INDEX[i] && (
+                  <button
+                    type="button"
+                    onClick={() => setBuying(OFFER_BY_MODEL_INDEX[i] ?? null)}
+                    className="mt-6 self-start rounded-full px-6 py-3 text-sm font-semibold transition-opacity hover:opacity-90"
+                    style={{ background: GOLD, color: INK }}
+                  >
+                    {buyLabel(lang)}
+                  </button>
+                )}
               </div>
             ))}
           </div>
+          {checkout && paid && (
+            <p role="status" className="mt-6 border p-5 text-[15px]" style={{ borderColor: GOLD, color: IVORY }}>{doneLabel(lang)}</p>
+          )}
+          {checkout && buying && <TheCreatorBuy key={buying} offer={buying} lang={lang} onClose={() => setBuying(null)} />}
           <div className="mt-4 text-xs leading-relaxed" style={{ color: GREY }}>
             <p>{c.footnote}</p>
             <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2">
