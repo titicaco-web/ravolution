@@ -14,3 +14,4 @@
 - Ravolution makes no cash investments (owner decision): copy, JSON-LD and AI files say build/IP/brand/go-to-market for equity; `thecreator-seo.test.ts` guards llms files. Why: avoid false investment claims.
 
 - Every change follows the Ravolution Build Standard (`docs/BUILD_STANDARD.md`): ISO 27001-aligned security, GDPR, AWS Well-Architected principles and measurable quality. Never claim a certification we do not hold. Why: one standard for people and agents across all projects.
+- ClassOfUnicorns beta lives at `/en/classofunicorns` (copy in `src/components/classofunicorns/`); `classofunicorns.com` is sent there by a temporary 302 in `src/server.ts` (`src/lib/classofunicorns-domain.ts`) until it gets its own site. Why: no cached permanent redirect when the domain launches.

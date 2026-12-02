@@ -73,7 +73,7 @@ describe("Apply form compatibility", () => {
 describe("TheCreator Apply exhibits and pricing", () => {
   test("USD helper uses the approved ECB rate and rounded display values", () => {
     assert.equal(USD_SEK, 10.207);
-    const expected = new Map([[0, 0], [1000, 98], [2300, 225], [23000, 2253], [9800, 960], [1500, 147], [15000, 1470]]);
+    const expected = new Map([[1000, 98], [4900, 480], [14900, 1460], [39000, 3821], [1500, 147]]);
     for (const [sek, usd] of expected) assert.equal(approximateUsd(sek), usd, `${sek} SEK`);
     assert.equal(formatApproxUsd(23000), "≈ $2,253");
   });
@@ -88,11 +88,11 @@ describe("TheCreator Apply exhibits and pricing", () => {
       assert.match(c.parallelRows[1]?.description ?? "", /369/);
       assert.ok(c.advisoryTag.length > 0);
       assert.match(c.advisoryDescription, /commitment|åtagande|compromiso/i);
-      assert.doesNotMatch(c.models[3]?.price ?? "", /cash|kontant|efectivo/i);
-      assert.equal(c.models.length, 4);
+      assert.doesNotMatch(c.models[2]?.price ?? "", /cash|kontant|efectivo/i);
+      assert.equal(c.models.length, 3);
     }
     assert.equal(theCreatorApplyCopy.en.advisoryLine, "TheCreator helps you build the company, not your AI bill.");
-    assert.equal(theCreatorApplyCopy.en.models[3]?.price, "Equity · by agreement");
+    assert.equal(theCreatorApplyCopy.en.models[2]?.price, "Equity · by agreement");
   });
 
   test("TheCreator legal links point to the approved portal destinations", () => {

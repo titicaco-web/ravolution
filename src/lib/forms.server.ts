@@ -179,6 +179,13 @@ export const FORM_CONFIG: Record<string, FormConfig> = {
     to: () => [IVAN],
     required: ["founder_name", "email", "company_name"],
   },
+  "send-classofunicorns-application": {
+    title: (f) => `ClassOfUnicorns application — ${s(f, "name")}`,
+    subject: (f) => `ClassOfUnicorns application from ${s(f, "name")}`,
+    from: "ClassOfUnicorns <onboarding@resend.dev>",
+    to: () => [IVAN],
+    required: ["name", "email", "idea"],
+  },
   "send-angel-brief": {
     title: (f) => `Angel Brief from ${s(f, "name")}${suffix(f, "company")}`,
     subject: (f) =>

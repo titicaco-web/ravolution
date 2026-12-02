@@ -23,7 +23,7 @@ describe("TheCreator page copy", () => {
       const app = getTheCreatorJsonLd(lang).find((d) => d["@type"] === "SoftwareApplication") as Record<string, unknown>;
       assert.equal(app["applicationCategory"], "BusinessApplication");
       const prices = (app["offers"] as { name: string; price: string; priceCurrency: string }[]).map((o) => `${o.name}:${o.price}:${o.priceCurrency}`);
-      assert.deepEqual(prices, ["Flex:0:SEK", "Pro:9800:SEK"]);
+      assert.deepEqual(prices, ["Discovery sprint:39000:SEK", "Pro:14900:SEK"]);
     });
     test(`${lang}: cash FAQ answers no`, () => {
       assert.ok(c.faqs.some((f) => /^(No|Nej)\. Ravolution/.test(f.a)));

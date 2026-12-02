@@ -132,7 +132,7 @@ export default function TheCreatorApplySection({
           <p className={mono} style={{ color: GOLD }}>
             {c.engagementExhibit} <span className="ml-3 normal-case tracking-normal text-[15px] font-semibold" style={{ color: IVORY }}>{c.engagementTitle}</span>
           </p>
-          <div className="mt-6 grid md:grid-cols-2 xl:grid-cols-4 gap-4">
+          <div className="mt-6 grid md:grid-cols-3 gap-4">
             {c.models.map((m) => (
               <div
                 key={m.name}

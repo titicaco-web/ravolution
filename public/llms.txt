@@ -10,10 +10,11 @@ TheCreator is a founder and startup operating system built by Ravolution AB: one
 
 - Page: [TheCreator](https://ravolution.se/en/thecreator) (also [Svenska](https://ravolution.se/sv/thecreator), [Español](https://ravolution.se/es/thecreator))
 - How it works: TheCreator is not outsourcing. The founder leads the company; AI agents build, research and report within the founder's rules and budget; Ravolution's advisors review and co-build (a fractional CTO in kind). Every project is built to the Ravolution Build Standard: ISO 27001-aligned security, GDPR by design, on ISO 27001-certified infrastructure.
-- Start: Discovery sprint, 29,000 SEK fixed price excl. VAT (≈ $2,841), two weeks — workspace set up from a repo or pitch deck, about 12 advisory hours, a 1,000 SEK AI credit and an evidence-based go/no-go memo; fully credited toward Pro or a Venture partnership.
+- Start: Discovery sprint, 39,000 SEK fixed price excl. VAT (≈ $3,821), two weeks — workspace set up from a repo or pitch deck, about 12 advisory hours, a 1,000 SEK AI credit and an evidence-based go/no-go memo; fully credited toward Pro, a Venture partnership or a ClassOfUnicorns starting cost.
 - Trust: [thecreator.ravolution.se/trust](https://thecreator.ravolution.se/trust) — data location, suppliers and their certifications, AI providers, DPA. Private AI option: EU-hosted or self-hosted open-weight models over MCP.
-- Pricing (excl. VAT, charged in SEK): Flex 0 SEK monthly minimum (managed Claude & ChatGPT at cost + 20%, advisory 2,300 SEK/h ≈ $225); Pro 9,800 SEK/month (≈ $960; managed AI at cost or your own AI connection, 2 advisory hours included); Venture partnership — equity by agreement, no cash investment.
+- Pricing (excl. VAT, charged in SEK): Discovery sprint 39,000 SEK (≈ $3,821); Pro 14,900 SEK/month (≈ $1,460; includes 4,900 SEK of managed AI operations and 2 advisory hours, or your own AI connection); Venture partnership — equity by agreement, no cash investment.
 - Apply: https://ravolution.se/en/apply#thecreator (access is by invitation)
+- ClassOfUnicorns (beta): [ravolution.se/en/classofunicorns](https://ravolution.se/en/classofunicorns), later ClassOfUnicorns.com — a startup school run by Ravolution AB on TheCreator. Accepted students choose to share 10%, 5% or 0% with the school (starting cost 39,000 / 89,000 / 149,000 SEK) plus 14,900 SEK/month for 3–12 months, including 4,900 SEK/month of AI operations.
 - Log in: https://thecreator.ravolution.se/auth
 
 ## Pages
