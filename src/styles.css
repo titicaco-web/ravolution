@@ -912,6 +912,17 @@
   color: hsl(var(--accent-edit));
   padding-left: 1rem;
 }
+/* Per-word brand colours in the menu; on hover the whole item goes gold again */
+.edit-menu a.menu-item .menu-tone-gold {
+  color: hsl(var(--accent-edit));
+}
+.edit-menu a.menu-item .menu-tone-white {
+  color: #fff;
+}
+.edit-menu a.menu-item:hover .menu-tone-gold,
+.edit-menu a.menu-item:hover .menu-tone-white {
+  color: inherit;
+}
 
 
 

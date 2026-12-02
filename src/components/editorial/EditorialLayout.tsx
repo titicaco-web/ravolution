@@ -166,6 +166,28 @@ export const MarqueeStrip = ({ items }: { items: string[] }) => {
 };
 
 /* ───────── Full-screen MENU overlay nav ───────── */
+type MenuLink = {
+  label: string;
+  href: string;
+  parts?: { text: string; tone: "gold" | "white" }[];
+};
+
+const MenuLabel = ({ l }: { l: MenuLink }) =>
+  l.parts ? (
+    <span>
+      {l.parts.map((p) => (
+        <span
+          key={p.text}
+          className={p.tone === "gold" ? "menu-tone-gold" : "menu-tone-white"}
+        >
+          {p.text}
+        </span>
+      ))}
+    </span>
+  ) : (
+    <span>{l.label}</span>
+  );
+
 export const EditorialNav = () => {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -184,11 +206,19 @@ export const EditorialNav = () => {
     return () => { document.body.style.overflow = ""; };
   }, [open]);
 
-  const links = [
+  const links: MenuLink[] = [
     { label: "Missions", href: lp("/#missions") },
     { label: "Systems", href: lp("/portfolio") },
     { label: "TheCreator", href: lp("/thecreator") },
-    { label: "ClassOfUnicorns", href: "/en/classofunicorns" },
+    {
+      label: "ClassOfUnicorns",
+      href: "/en/classofunicorns",
+      parts: [
+        { text: "Class", tone: "gold" },
+        { text: "Of", tone: "white" },
+        { text: "Unicorns", tone: "gold" },
+      ],
+    },
     { label: "IP & Evidence", href: lp("/evidence") },
     { label: "Story", href: lp("/story") },
     { label: "Blog & Pod", href: lp("/blog") },
@@ -285,7 +315,7 @@ export const EditorialNav = () => {
           {links.map((l, i) => l.href.startsWith("/en/publications") ? (
             <a key={l.href} href={l.href} className="menu-item border-b border-white/10" style={{ transitionDelay: open ? `${0.05 + i * 0.05}s` : "0s" }}>
               <span className="edit-label text-white/40 text-sm">0{i + 1}</span>
-              <span>{l.label}</span>
+              <MenuLabel l={l} />
             </a>
           ) : (
             <Link
@@ -296,7 +326,7 @@ export const EditorialNav = () => {
               style={{ transitionDelay: open ? `${0.05 + i * 0.05}s` : "0s" }}
             >
               <span className="edit-label text-white/40 text-sm">0{i + 1}</span>
-              <span>{l.label}</span>
+              <MenuLabel l={l} />
             </Link>
           ))}
         </nav>
