@@ -673,6 +673,29 @@ const Index = () => {
             </div>
           </div>
         </section>
+
+        <section id="airspace" className="edit-section px-6 md:px-12 border-t border-white/10">
+          <div className="edit-container">
+            <div className="grid md:grid-cols-12 gap-6 items-end">
+              <div className="md:col-span-8">
+                <span className="edit-label text-[hsl(var(--accent-edit))]">08 / Airspace security</span>
+                <h2 className="font-display font-bold text-white text-3xl md:text-5xl mt-5 tracking-tight">
+                  Discover the drone. Secure your airspace.
+                </h2>
+                <p className="text-base text-white/60 leading-relaxed mt-4 max-w-[560px]">
+                  Beyond the studio, Ravolution represents a passive system that detects drones and
+                  locates their operators in real time — monitoring and securing airspace for airports,
+                  ports and critical infrastructure.
+                </p>
+              </div>
+              <div className="md:col-span-4 md:text-right">
+                <Link to={lp("/airspace")} className="edit-label text-white edit-link inline-block">
+                  Explore airspace security →
+                </Link>
+              </div>
+            </div>
+          </div>
+        </section>
       </EditorialShell>
       <LandingInvitation />
     </>

@@ -192,6 +192,12 @@ export const FORM_CONFIG: Record<string, FormConfig> = {
     title: (f) => `Gyrocraft access request — ${s(f, "name")}${suffix(f, "company")}`,
     subject: (f) => `Gyrocraft access request — ${s(f, "name")}${suffix(f, "company")}`,
   },
+  "send-airspace-inquiry": {
+    ...inquiry("Airspace security"),
+    title: (f) => `Airspace security inquiry — ${s(f, "name")}${suffix(f, "company")}`,
+    subject: (f) =>
+      `Airspace security inquiry — ${s(f, "name")}${suffix(f, "company")}${s(f, "siteType") ? ` (${s(f, "siteType")})` : ""}`,
+  },
   "send-platform-spec": {
     title: (f) => `New Platform Spec from ${s(f, "name")}`,
     subject: (f) => `Platform Spec from ${s(f, "name")} – ${s(f, "complexity")}`,
