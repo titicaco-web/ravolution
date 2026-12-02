@@ -1,4 +1,5 @@
 import { type StripeEnv, createStripeClient, getStripeErrorMessage } from "./stripe.server";
+import { hasActiveSubscription } from "./active-subscription.server";
 import { couLineItems, couPlan } from "./cou-pricing";
 
 type Input = {
@@ -16,6 +17,10 @@ export async function createCouCheckout(data: Input): Promise<{ clientSecret: st
     const plan = couPlan(data.plan);
     if (!plan) return { error: "Unknown plan" };
     const stripe = createStripeClient(data.environment);
+
+    if (await hasActiveSubscription(stripe, data.email, "classofunicorns")) {
+      return { error: "This email already has an active ClassOfUnicorns membership. Contact ivan.daza@ravolution.se to change it." };
+    }
 
     const lookupKeys = couLineItems(data.plan);
     const prices = await stripe.prices.list({ lookup_keys: lookupKeys, limit: 10 });

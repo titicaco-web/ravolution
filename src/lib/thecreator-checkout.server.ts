@@ -1,4 +1,5 @@
 import { type StripeEnv, createStripeClient, getStripeErrorMessage } from "./stripe.server";
+import { hasActiveSubscription } from "./active-subscription.server";
 import { THECREATOR_OFFERS, type TheCreatorOfferId } from "./thecreator-pricing";
 
 type Input = { offer: TheCreatorOfferId; name: string; email: string; company?: string | undefined; returnUrl: string; environment: StripeEnv };
@@ -7,6 +8,9 @@ export async function createTheCreatorCheckout(data: Input): Promise<{ clientSec
   try {
     const offer = THECREATOR_OFFERS[data.offer];
     const stripe = createStripeClient(data.environment);
+    if (offer.recurring && (await hasActiveSubscription(stripe, data.email, "thecreator", data.offer))) {
+      return { error: "This email already has an active TheCreator Pro subscription. Contact ivan.daza@ravolution.se to change it." };
+    }
     const prices = await stripe.prices.list({ lookup_keys: [offer.priceId], limit: 1 });
     const price = prices.data[0];
     if (!price) return { error: "Price not found" };
