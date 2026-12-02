@@ -19,6 +19,19 @@ async function notifyOwner(session: any, env: StripeEnv, status: string) {
   });
 }
 
+async function notifySubscription(sub: any, env: StripeEnv, status: string) {
+  const m = sub.metadata ?? {};
+  if (m.programme !== "classofunicorns") return;
+  await deliverForm("cou-payment-received", {
+    name: m.student_name || "",
+    company: m.company || "",
+    equityShare: `${m.equity_share ?? "?"}%`,
+    status,
+    environment: env === "live" ? "live" : "test",
+    subscription: sub.id,
+  });
+}
+
 async function handleWebhook(req: Request, env: StripeEnv) {
   const event = await verifyWebhook(req, env);
   const obj = event.data.object;
@@ -31,6 +44,14 @@ async function handleWebhook(req: Request, env: StripeEnv) {
       break;
     case "checkout.session.async_payment_failed":
       await notifyOwner(obj, env, "FAILED (bank payment)");
+      break;
+    case "customer.subscription.updated":
+      if (obj.cancel_at_period_end && event.data.previous_attributes?.cancel_at_period_end === false) {
+        await notifySubscription(obj, env, "cancellation requested (ends at end of paid month)");
+      }
+      break;
+    case "customer.subscription.deleted":
+      await notifySubscription(obj, env, "membership ended");
       break;
     default:
       console.log("Unhandled payment event:", event.type);
