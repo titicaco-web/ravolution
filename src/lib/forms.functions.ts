@@ -50,7 +50,7 @@ const sanitize = (name: string): string =>
 
 const extOf = (name: string): string => {
   const m = name.toLowerCase().match(/\.([a-z0-9]+)$/);
-  return m ? m[1] : "";
+  return m?.[1] ?? "";
 };
 
 /** Stores a brief attachment privately and returns a short-lived signed link. */
