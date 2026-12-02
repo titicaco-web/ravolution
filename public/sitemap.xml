@@ -293,4 +293,14 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://ravolution.se/es/thecreator" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ravolution.se/en/thecreator" />
   </url>
+  <url>
+    <loc>https://ravolution.se/en/airspace</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ravolution.se/en/airspace" />
+    <xhtml:link rel="alternate" hreflang="sv" href="https://ravolution.se/sv/airspace" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://ravolution.se/es/airspace" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ravolution.se/en/airspace" />
+  </url>
 </urlset>

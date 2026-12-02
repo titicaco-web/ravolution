@@ -27,6 +27,7 @@ TheCreator is a founder and startup operating system built by Ravolution AB: one
 - [Build for Equity](/en/build-for-equity): Partnership model — we build defensible platforms in exchange for equity.
 - [Invest](/en/invest): Investor landing page for qualified leads.
 - [Portfolio](/en/portfolio): Operated and licensed platforms across 6+ industries.
+- [Airspace security](/en/airspace): Drone detection and airspace security — a passive radio-frequency system that detects drones and locates their operators in real time, for airports, ports, energy and critical infrastructure. Detection, monitoring and operator location only (not jamming or interception). Represented by Ravolution AB as a sales partner; register interest or book a meeting.
 - [SINGUISTIC™](https://singuistic.com): Music-native language learning platform — synced dual-language lyrics, tap-to-save vocabulary, spaced repetition and CEFR-anchored student reports. Live in 26 languages.
 - [Beredskapad.se](/en/beredskapad): Swedish digital crisis preparedness platform concept — education, assessments, checklists and guidance. Available for acquisition.
 - [Hundelser.se](/en/hundelser): Swedish social platform for dog owners — dog profiles, community content, friendships, activities, challenges and marketplace opportunities. Available for acquisition.
