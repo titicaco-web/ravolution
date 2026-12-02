@@ -20,6 +20,7 @@ export type Database = {
           granted_reason: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           granted_at?: string
           granted_reason?: string
@@ -37,16 +38,17 @@ export type Database = {
           action: string
           actor: string | null
           created_at: string
-          details: Json
+          details: NonNullable<Json>
           entity: string
           entity_id: string | null
           id: number
         }
+        ComputedFields: never
         Insert: {
           action: string
           actor?: string | null
           created_at?: string
-          details?: Json
+          details?: NonNullable<Json>
           entity: string
           entity_id?: string | null
           id?: never
@@ -55,7 +57,7 @@ export type Database = {
           action?: string
           actor?: string | null
           created_at?: string
-          details?: Json
+          details?: NonNullable<Json>
           entity?: string
           entity_id?: string | null
           id?: never
@@ -73,6 +75,7 @@ export type Database = {
           summary: string
           version: string
         }
+        ComputedFields: never
         Insert: {
           approved?: boolean
           created_at?: string
@@ -113,6 +116,7 @@ export type Database = {
           role: Database["public"]["Enums"]["network_project_role"]
           status: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -145,6 +149,7 @@ export type Database = {
         Row: {
           email: string
         }
+        ComputedFields: never
         Insert: {
           email: string
         }
@@ -160,6 +165,7 @@ export type Database = {
           role: Database["public"]["Enums"]["network_project_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           project_id: string
@@ -193,6 +199,7 @@ export type Database = {
           updated_at: string
           url: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string
@@ -228,6 +235,7 @@ export type Database = {
           status: string
           target_project_id: string
         }
+        ComputedFields: never
         Insert: {
           capability_id: string
           created_at?: string
@@ -269,6 +277,55 @@ export type Database = {
           },
         ]
       }
+      payment_events: {
+        Row: {
+          amount_minor: number | null
+          created_at: string
+          currency: string | null
+          customer_email: string | null
+          environment: string
+          event_type: string
+          id: string
+          plan: string | null
+          programme: string | null
+          status: string | null
+          stripe_customer_id: string | null
+          stripe_event_id: string
+          stripe_subscription_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          amount_minor?: number | null
+          created_at?: string
+          currency?: string | null
+          customer_email?: string | null
+          environment: string
+          event_type: string
+          id?: string
+          plan?: string | null
+          programme?: string | null
+          status?: string | null
+          stripe_customer_id?: string | null
+          stripe_event_id: string
+          stripe_subscription_id?: string | null
+        }
+        Update: {
+          amount_minor?: number | null
+          created_at?: string
+          currency?: string | null
+          customer_email?: string | null
+          environment?: string
+          event_type?: string
+          id?: string
+          plan?: string | null
+          programme?: string | null
+          status?: string | null
+          stripe_customer_id?: string | null
+          stripe_event_id?: string
+          stripe_subscription_id?: string | null
+        }
+        Relationships: []
+      }
       profesora_comentarios: {
         Row: {
           created_at: string
@@ -277,6 +334,7 @@ export type Database = {
           reportes: number
           texto: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           estado?: string
@@ -304,6 +362,7 @@ export type Database = {
           metodologia: number
           motivacion: number
         }
+        ComputedFields: never
         Insert: {
           claridad: number
           created_at?: string
@@ -344,6 +403,7 @@ export type Database = {
           website: string | null
           why_partner: string
         }
+        ComputedFields: never
         Insert: {
           blocker?: string | null
           building: string
