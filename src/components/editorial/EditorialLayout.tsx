@@ -194,6 +194,7 @@ export const EditorialNav = () => {
     { label: "Publications", href: "/en/publications" },
     { label: "About", href: lp("/about") },
     { label: "Partner", href: lp("/partner") },
+    { label: "Airspace", href: lp("/airspace") },
     { label: "Apply", href: lp("/apply") },
   ];
 
@@ -372,6 +373,7 @@ export const EditorialFooter = () => {
             { l: "For founders", h: lp("/build-for-equity") },
             { l: "Invest", h: lp("/invest") },
             { l: "Partner", h: lp("/partner") },
+            { l: "Airspace", h: lp("/airspace") },
             { l: applyLabel, h: applyHref },
             { l: salesPartnerLabel, h: salesPartnerHref },
             { l: "Story", h: lp("/story") },
