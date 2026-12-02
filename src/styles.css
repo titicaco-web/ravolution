@@ -890,11 +890,11 @@
 .edit-menu a.menu-item {
   display: flex;
   align-items: baseline;
-  gap: 1.5rem;
-  padding: 0.5rem 0;
+  gap: 1.25rem;
+  padding: 0.35rem 0;
   font-family: "Inter Tight", sans-serif;
   font-weight: 700;
-  font-size: clamp(1.5rem, 4.2vw, 3.75rem);
+  font-size: clamp(1.25rem, 3.1vw, 2.8rem);
   line-height: 1;
   letter-spacing: -0.03em;
   text-transform: uppercase;

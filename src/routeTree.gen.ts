@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
+import { Route as AirspaceRouteImport } from './routes/airspace'
 import { Route as AlarmsoleRouteImport } from './routes/alarmsole'
 import { Route as BeredskapadRouteImport } from './routes/beredskapad'
 import { Route as EaktiebokDraknasteRouteImport } from './routes/eaktiebok-draknaste'
@@ -32,6 +33,7 @@ import { Route as WhatDoesMyBirthdateSayAboutMeRouteImport } from './routes/what
 import { Route as XportmatchRouteImport } from './routes/xportmatch'
 import { Route as LangIndexRouteImport } from './routes/$lang/index'
 import { Route as LangAboutRouteImport } from './routes/$lang/about'
+import { Route as LangAirspaceRouteImport } from './routes/$lang/airspace'
 import { Route as LangAlarmsoleRouteImport } from './routes/$lang/alarmsole'
 import { Route as LangAngelInvestorRouteImport } from './routes/$lang/angel-investor'
 import { Route as LangApplyRouteImport } from './routes/$lang/apply'
@@ -105,6 +107,11 @@ const IndexRoute = IndexRouteImport.update({
 } as any)
 const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
   id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AirspaceRoute = AirspaceRouteImport.update({
+  id: '/airspace',
+  path: '/airspace',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AlarmsoleRoute = AlarmsoleRouteImport.update({
@@ -212,6 +219,11 @@ const LangIndexRoute = LangIndexRouteImport.update({
 const LangAboutRoute = LangAboutRouteImport.update({
   id: '/$lang/about',
   path: '/$lang/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LangAirspaceRoute = LangAirspaceRouteImport.update({
+  id: '/$lang/airspace',
+  path: '/$lang/airspace',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LangAlarmsoleRoute = LangAlarmsoleRouteImport.update({
@@ -552,6 +564,7 @@ const EnPublicationsHandbokForEntreprenorerRoute =
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/airspace': typeof AirspaceRoute
   '/alarmsole': typeof AlarmsoleRoute
   '/beredskapad': typeof BeredskapadRoute
   '/eaktiebok-draknaste': typeof EaktiebokDraknasteRoute
@@ -572,6 +585,7 @@ export interface FileRoutesByFullPath {
   '/what-does-my-birthdate-say-about-me': typeof WhatDoesMyBirthdateSayAboutMeRoute
   '/xportmatch': typeof XportmatchRoute
   '/$lang/about': typeof LangAboutRoute
+  '/$lang/airspace': typeof LangAirspaceRoute
   '/$lang/alarmsole': typeof LangAlarmsoleRoute
   '/$lang/angel-investor': typeof LangAngelInvestorRoute
   '/$lang/apply': typeof LangApplyRoute
@@ -641,6 +655,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/airspace': typeof AirspaceRoute
   '/alarmsole': typeof AlarmsoleRoute
   '/beredskapad': typeof BeredskapadRoute
   '/eaktiebok-draknaste': typeof EaktiebokDraknasteRoute
@@ -661,6 +676,7 @@ export interface FileRoutesByTo {
   '/what-does-my-birthdate-say-about-me': typeof WhatDoesMyBirthdateSayAboutMeRoute
   '/xportmatch': typeof XportmatchRoute
   '/$lang/about': typeof LangAboutRoute
+  '/$lang/airspace': typeof LangAirspaceRoute
   '/$lang/alarmsole': typeof LangAlarmsoleRoute
   '/$lang/angel-investor': typeof LangAngelInvestorRoute
   '/$lang/apply': typeof LangApplyRoute
@@ -732,6 +748,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
+  '/airspace': typeof AirspaceRoute
   '/alarmsole': typeof AlarmsoleRoute
   '/beredskapad': typeof BeredskapadRoute
   '/eaktiebok-draknaste': typeof EaktiebokDraknasteRoute
@@ -752,6 +769,7 @@ export interface FileRoutesById {
   '/what-does-my-birthdate-say-about-me': typeof WhatDoesMyBirthdateSayAboutMeRoute
   '/xportmatch': typeof XportmatchRoute
   '/$lang/about': typeof LangAboutRoute
+  '/$lang/airspace': typeof LangAirspaceRoute
   '/$lang/alarmsole': typeof LangAlarmsoleRoute
   '/$lang/angel-investor': typeof LangAngelInvestorRoute
   '/$lang/apply': typeof LangApplyRoute
@@ -823,6 +841,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/airspace'
     | '/alarmsole'
     | '/beredskapad'
     | '/eaktiebok-draknaste'
@@ -843,6 +862,7 @@ export interface FileRouteTypes {
     | '/what-does-my-birthdate-say-about-me'
     | '/xportmatch'
     | '/$lang/about'
+    | '/$lang/airspace'
     | '/$lang/alarmsole'
     | '/$lang/angel-investor'
     | '/$lang/apply'
@@ -912,6 +932,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/airspace'
     | '/alarmsole'
     | '/beredskapad'
     | '/eaktiebok-draknaste'
@@ -932,6 +953,7 @@ export interface FileRouteTypes {
     | '/what-does-my-birthdate-say-about-me'
     | '/xportmatch'
     | '/$lang/about'
+    | '/$lang/airspace'
     | '/$lang/alarmsole'
     | '/$lang/angel-investor'
     | '/$lang/apply'
@@ -1002,6 +1024,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/_authenticated'
+    | '/airspace'
     | '/alarmsole'
     | '/beredskapad'
     | '/eaktiebok-draknaste'
@@ -1022,6 +1045,7 @@ export interface FileRouteTypes {
     | '/what-does-my-birthdate-say-about-me'
     | '/xportmatch'
     | '/$lang/about'
+    | '/$lang/airspace'
     | '/$lang/alarmsole'
     | '/$lang/angel-investor'
     | '/$lang/apply'
@@ -1093,6 +1117,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
+  AirspaceRoute: typeof AirspaceRoute
   AlarmsoleRoute: typeof AlarmsoleRoute
   BeredskapadRoute: typeof BeredskapadRoute
   EaktiebokDraknasteRoute: typeof EaktiebokDraknasteRoute
@@ -1113,6 +1138,7 @@ export interface RootRouteChildren {
   WhatDoesMyBirthdateSayAboutMeRoute: typeof WhatDoesMyBirthdateSayAboutMeRoute
   XportmatchRoute: typeof XportmatchRoute
   LangAboutRoute: typeof LangAboutRoute
+  LangAirspaceRoute: typeof LangAirspaceRoute
   LangAlarmsoleRoute: typeof LangAlarmsoleRoute
   LangAngelInvestorRoute: typeof LangAngelInvestorRoute
   LangApplyRoute: typeof LangApplyRoute
@@ -1193,6 +1219,13 @@ declare module '@tanstack/react-router' {
       path: ''
       fullPath: '/'
       preLoaderRoute: typeof AuthenticatedRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/airspace': {
+      id: '/airspace'
+      path: '/airspace'
+      fullPath: '/airspace'
+      preLoaderRoute: typeof AirspaceRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/alarmsole': {
@@ -1340,6 +1373,13 @@ declare module '@tanstack/react-router' {
       path: '/$lang/about'
       fullPath: '/$lang/about'
       preLoaderRoute: typeof LangAboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/$lang/airspace': {
+      id: '/$lang/airspace'
+      path: '/$lang/airspace'
+      fullPath: '/$lang/airspace'
+      preLoaderRoute: typeof LangAirspaceRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/$lang/alarmsole': {
@@ -1816,6 +1856,7 @@ const AuthenticatedRouteRouteWithChildren =
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
+  AirspaceRoute: AirspaceRoute,
   AlarmsoleRoute: AlarmsoleRoute,
   BeredskapadRoute: BeredskapadRoute,
   EaktiebokDraknasteRoute: EaktiebokDraknasteRoute,
@@ -1836,6 +1877,7 @@ const rootRouteChildren: RootRouteChildren = {
   WhatDoesMyBirthdateSayAboutMeRoute: WhatDoesMyBirthdateSayAboutMeRoute,
   XportmatchRoute: XportmatchRoute,
   LangAboutRoute: LangAboutRoute,
+  LangAirspaceRoute: LangAirspaceRoute,
   LangAlarmsoleRoute: LangAlarmsoleRoute,
   LangAngelInvestorRoute: LangAngelInvestorRoute,
   LangApplyRoute: LangApplyRoute,
