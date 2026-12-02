@@ -135,7 +135,7 @@ const BizMeetPage = () => {
               <span className="edit-label text-white/40 block mt-8">05 — Event Technology</span>
             </Reveal>
             <Reveal delay={0.12}>
-              <h1 className="edit-display text-[hsl(var(--accent-edit))] mt-4">BizMeet™</h1>
+              <h1 className="edit-display text-[hsl(var(--accent-edit))] mt-4">BizMeet™<span className="sr-only"> — White-label event and community platform</span></h1>
             </Reveal>
             <Reveal delay={0.18}>
               <p className="edit-label text-white/70 mt-4">White-Label Event & Community Platform</p>

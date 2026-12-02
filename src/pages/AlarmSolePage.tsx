@@ -191,7 +191,7 @@ const AlarmSolePage = () => {
               <span className="edit-label text-white/40 block mt-8">08 — Flagship</span>
             </Reveal>
             <Reveal delay={0.12}>
-              <h1 className="edit-display text-[hsl(var(--accent-edit))] mt-4">AlarmSole™</h1>
+              <h1 className="edit-display text-[hsl(var(--accent-edit))] mt-4">AlarmSole™<span className="sr-only"> — Connected footwear for personal safety</span></h1>
             </Reveal>
             <Reveal delay={0.18}>
               <p className="edit-label text-white/70 mt-4">Connected Footwear · Personal Safety · Patent Pending</p>
