@@ -16,7 +16,7 @@ const wrap = "max-w-[1200px] mx-auto px-6 md:px-8";
 const input = "w-full rounded-[4px] border px-4 py-3 text-[16px] bg-white";
 const btn = "inline-flex items-center justify-center rounded-full px-7 py-4 text-[17px] font-semibold transition-opacity hover:opacity-90";
 
-const clientToken = import.meta.env.VITE_PAYMENTS_CLIENT_TOKEN as string | undefined;
+const clientToken = import.meta.env["VITE_PAYMENTS_CLIENT_TOKEN"] as string | undefined;
 
 function TestBanner() {
   if (!clientToken) {
