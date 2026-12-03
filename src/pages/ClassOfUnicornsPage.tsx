@@ -246,8 +246,22 @@ export default function ClassOfUnicornsPage() {
 
 const input = "w-full rounded-[14px] border-[1.5px] px-4 py-3.5 text-[16px] bg-white";
 
+function PrivateLink({ href }: { href: string | null }) {
+  if (!href) return null;
+  return (
+    <p className="mt-4 text-[15px] leading-[1.55]">
+      Follow it on your private page:{" "}
+      <a href={href} className="font-semibold underline underline-offset-2 break-all">
+        open my page
+      </a>
+      . Bookmark it; the link is your key, so keep it to yourself.
+    </p>
+  );
+}
+
 function ApplyForm() {
   const [state, setState] = useState<"idle" | "sending" | "sent" | "error">("idle");
+  const [link, setLink] = useState<string | null>(null);
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -255,12 +269,13 @@ function ApplyForm() {
     const v = (k: string) => String(f.get(k) ?? "").trim();
     if (v("website")) return; // honeypot
     setState("sending");
-    const { error } = await submitForm("send-classofunicorns-application", {
+    const { data, error } = await submitForm("send-classofunicorns-application", {
       name: v("name"),
       email: v("email"),
       idea: v("idea"),
       link: v("link"),
     });
+    setLink(data?.applicantLink ?? null);
     setState(error ? "error" : "sent");
   }
 
@@ -271,6 +286,7 @@ function ApplyForm() {
         <p className="mt-3 text-[17px] leading-[1.55]" style={{ color: BODY }}>
           We'll respond shortly. If you're accepted, we'll show you the cost models. If not, you'll get a short note on why.
         </p>
+        <PrivateLink href={link} />
       </div>
     );
   }
@@ -318,6 +334,7 @@ function ApplyForm() {
 
 function FeedbackForm() {
   const [state, setState] = useState<"idle" | "sending" | "sent" | "error">("idle");
+  const [link, setLink] = useState<string | null>(null);
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -325,12 +342,13 @@ function FeedbackForm() {
     const v = (k: string) => String(f.get(k) ?? "").trim();
     if (v("website")) return; // honeypot
     setState("sending");
-    const { error } = await submitForm("send-classofunicorns-feedback", {
+    const { data, error } = await submitForm("send-classofunicorns-feedback", {
       name: v("name"),
       email: v("email"),
       idea: v("pitch"),
       link: v("link"),
     });
+    setLink(data?.applicantLink ?? null);
     setState(error ? "error" : "sent");
   }
 
@@ -341,6 +359,7 @@ function FeedbackForm() {
         <p className="mt-3 text-[17px] leading-[1.55]" style={{ color: BODY }}>
           You'll get personal feedback by email. When you're ready, apply by {COU_DEADLINE}.
         </p>
+        <PrivateLink href={link} />
       </div>
     );
   }

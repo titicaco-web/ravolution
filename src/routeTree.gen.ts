@@ -101,6 +101,7 @@ import { Route as LangVenturesPratisRouteImport } from './routes/$lang/ventures/
 import { Route as AuthenticatedNetworkAdminRouteImport } from './routes/_authenticated/network_.admin'
 import { Route as EnPublicationsIndexRouteImport } from './routes/en/publications/index'
 import { Route as EnPublicationsHandbokForEntreprenorerRouteImport } from './routes/en/publications/handbok-for-entreprenorer'
+import { Route as LangClassofunicornsApplicationTokenRouteImport } from './routes/$lang/classofunicorns_.application.$token'
 import { Route as ApiPublicPaymentsWebhookRouteImport } from './routes/api/public/payments/webhook'
 
 const IndexRoute = IndexRouteImport.update({
@@ -575,6 +576,12 @@ const EnPublicationsHandbokForEntreprenorerRoute =
     path: '/en/publications/handbok-for-entreprenorer',
     getParentRoute: () => rootRouteImport,
   } as any)
+const LangClassofunicornsApplicationTokenRoute =
+  LangClassofunicornsApplicationTokenRouteImport.update({
+    id: '/$lang/classofunicorns_/application/$token',
+    path: '/$lang/classofunicorns/application/$token',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiPublicPaymentsWebhookRoute =
   ApiPublicPaymentsWebhookRouteImport.update({
     id: '/api/public/payments/webhook',
@@ -674,6 +681,7 @@ export interface FileRoutesByFullPath {
   '/$lang/journal/': typeof LangJournalIndexRoute
   '/$lang/pikpcash/': typeof LangPikpcashIndexRoute
   '/en/publications/': typeof EnPublicationsIndexRoute
+  '/$lang/classofunicorns/application/$token': typeof LangClassofunicornsApplicationTokenRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
 }
 export interface FileRoutesByTo {
@@ -768,6 +776,7 @@ export interface FileRoutesByTo {
   '/$lang/journal': typeof LangJournalIndexRoute
   '/$lang/pikpcash': typeof LangPikpcashIndexRoute
   '/en/publications': typeof EnPublicationsIndexRoute
+  '/$lang/classofunicorns/application/$token': typeof LangClassofunicornsApplicationTokenRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
 }
 export interface FileRoutesById {
@@ -864,6 +873,7 @@ export interface FileRoutesById {
   '/$lang/journal/': typeof LangJournalIndexRoute
   '/$lang/pikpcash/': typeof LangPikpcashIndexRoute
   '/en/publications/': typeof EnPublicationsIndexRoute
+  '/$lang/classofunicorns_/application/$token': typeof LangClassofunicornsApplicationTokenRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
 }
 export interface FileRouteTypes {
@@ -960,6 +970,7 @@ export interface FileRouteTypes {
     | '/$lang/journal/'
     | '/$lang/pikpcash/'
     | '/en/publications/'
+    | '/$lang/classofunicorns/application/$token'
     | '/api/public/payments/webhook'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -1054,6 +1065,7 @@ export interface FileRouteTypes {
     | '/$lang/journal'
     | '/$lang/pikpcash'
     | '/en/publications'
+    | '/$lang/classofunicorns/application/$token'
     | '/api/public/payments/webhook'
   id:
     | '__root__'
@@ -1149,6 +1161,7 @@ export interface FileRouteTypes {
     | '/$lang/journal/'
     | '/$lang/pikpcash/'
     | '/en/publications/'
+    | '/$lang/classofunicorns_/application/$token'
     | '/api/public/payments/webhook'
   fileRoutesById: FileRoutesById
 }
@@ -1243,6 +1256,7 @@ export interface RootRouteChildren {
   LangJournalIndexRoute: typeof LangJournalIndexRoute
   LangPikpcashIndexRoute: typeof LangPikpcashIndexRoute
   EnPublicationsIndexRoute: typeof EnPublicationsIndexRoute
+  LangClassofunicornsApplicationTokenRoute: typeof LangClassofunicornsApplicationTokenRoute
   ApiPublicPaymentsWebhookRoute: typeof ApiPublicPaymentsWebhookRoute
 }
 
@@ -1892,6 +1906,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EnPublicationsHandbokForEntreprenorerRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/$lang/classofunicorns_/application/$token': {
+      id: '/$lang/classofunicorns_/application/$token'
+      path: '/$lang/classofunicorns/application/$token'
+      fullPath: '/$lang/classofunicorns/application/$token'
+      preLoaderRoute: typeof LangClassofunicornsApplicationTokenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/payments/webhook': {
       id: '/api/public/payments/webhook'
       path: '/api/public/payments/webhook'
@@ -2011,6 +2032,8 @@ const rootRouteChildren: RootRouteChildren = {
   LangJournalIndexRoute: LangJournalIndexRoute,
   LangPikpcashIndexRoute: LangPikpcashIndexRoute,
   EnPublicationsIndexRoute: EnPublicationsIndexRoute,
+  LangClassofunicornsApplicationTokenRoute:
+    LangClassofunicornsApplicationTokenRoute,
   ApiPublicPaymentsWebhookRoute: ApiPublicPaymentsWebhookRoute,
 }
 export const routeTree = rootRouteImport

@@ -9,7 +9,7 @@ type Result<T> = { data: T | null; error: Error | null };
 export async function submitForm(
   form: string,
   fields: Record<string, unknown>,
-): Promise<Result<{ success: true }>> {
+): Promise<Result<{ success: true; applicantLink?: string }>> {
   try {
     const data = await submitFormFn({ data: { form, fields } });
     return { data, error: null };

@@ -185,6 +185,14 @@ export const FORM_CONFIG: Record<string, FormConfig> = {
     from: "ClassOfUnicorns <onboarding@resend.dev>",
     to: () => [IVAN],
     required: ["name", "email", "idea"],
+    confirmation: (f) =>
+      s(f, "applicant_link")
+        ? {
+            from: "ClassOfUnicorns <onboarding@resend.dev>",
+            subject: "Your pitch is with ClassOfUnicorns",
+            html: `<p>Hi ${escapeHtml(s(f, "name").split(" ")[0] ?? "")},</p><p>Thank you for sending your pitch. You'll get personal feedback from Ivan together with our AI council.</p><p>Follow it on your private page (keep this link to yourself):<br><a href="${escapeHtml(s(f, "applicant_link"))}">${escapeHtml(s(f, "applicant_link"))}</a></p><p>Best regards,<br>Ivan Daza<br>Founder, ClassOfUnicorns · Ravolution AB</p>`,
+          }
+        : null,
   },
   "send-classofunicorns-application": {
     title: (f) => `ClassOfUnicorns application — ${s(f, "name")}`,
@@ -192,6 +200,14 @@ export const FORM_CONFIG: Record<string, FormConfig> = {
     from: "ClassOfUnicorns <onboarding@resend.dev>",
     to: () => [IVAN],
     required: ["name", "email", "idea"],
+    confirmation: (f) =>
+      s(f, "applicant_link")
+        ? {
+            from: "ClassOfUnicorns <onboarding@resend.dev>",
+            subject: "Your ClassOfUnicorns application",
+            html: `<p>Hi ${escapeHtml(s(f, "name").split(" ")[0] ?? "")},</p><p>Thank you for delivering your idea. Ivan and the teachers read every application.</p><p>Follow it on your private page (keep this link to yourself):<br><a href="${escapeHtml(s(f, "applicant_link"))}">${escapeHtml(s(f, "applicant_link"))}</a></p><p>Best regards,<br>Ivan Daza<br>Founder, ClassOfUnicorns · Ravolution AB</p>`,
+          }
+        : null,
   },
   "thecreator-payment-received": {
     title: (f) => `TheCreator payment — ${s(f, "name")} (${s(f, "offer")})`,

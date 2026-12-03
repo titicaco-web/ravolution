@@ -11,26 +11,32 @@ export const submitFormFn = createServerFn({ method: "POST" })
   .inputValidator((input: unknown) => submitSchema.parse(input))
   .handler(async ({ data }) => {
     const { deliverForm } = await import("./forms.server");
+    let applicantLink: string | undefined;
     if (data.form === "send-classofunicorns-application" || data.form === "send-classofunicorns-feedback") {
       // Stored for review in TheCreator; the email below is the backup notification.
       const { storeSchoolApplication } = await import("./school-applications.server");
       const f = data.fields;
       const str = (k: string) => (typeof f[k] === "string" ? (f[k] as string) : "");
       try {
-        await storeSchoolApplication({
+        const stored = await storeSchoolApplication({
           name: str("name"),
           email: str("email"),
           idea: str("idea"),
           link: str("link"),
           kind: data.form === "send-classofunicorns-feedback" ? "pitch_feedback" : "application",
         });
+        if (stored?.token) {
+          const { applicantUrl } = await import("./school-applications.server");
+          applicantLink = applicantUrl(stored.token);
+          data.fields["applicant_link"] = applicantLink;
+        }
       } catch (err) {
         if (err instanceof Error && /Too many applications/.test(err.message)) throw err;
         console.error("Storing ClassOfUnicorns application failed; email still sent:", err);
       }
     }
     await deliverForm(data.form, data.fields);
-    return { success: true } as const;
+    return { success: true as const, ...(applicantLink ? { applicantLink } : {}) };
   });
 
 const MAX_FILE_SIZE = 25 * 1024 * 1024; // 25 MB
