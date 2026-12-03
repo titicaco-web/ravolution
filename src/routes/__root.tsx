@@ -131,10 +131,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: "https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter+Tight:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap",
       },
-      { rel: "alternate", hrefLang: "en", href: "https://ravolution.se/en" },
-      { rel: "alternate", hrefLang: "sv", href: "https://ravolution.se/sv" },
-      { rel: "alternate", hrefLang: "es", href: "https://ravolution.se/es" },
-      { rel: "alternate", hrefLang: "x-default", href: "https://ravolution.se/en" },
+      // Homepage hreflang lives in the homepage routes; other pages declare their own alternates.
     ],
     scripts: [
       { type: "application/ld+json", children: organizationJsonLd },

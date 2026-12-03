@@ -1,42 +1,44 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import LanguageSync from "@/components/LanguageSync";
 import ClassOfUnicornsPage from "@/pages/ClassOfUnicornsPage";
-import { COU_DESCRIPTION, COU_TITLE, COU_URL } from "@/components/classofunicorns/classofunicorns-copy";
+import { couCopy, isCouLang, type CouLang } from "@/components/classofunicorns/cou-copy";
+import { couAlternates, couLandingJsonLd, couUrl } from "@/components/classofunicorns/cou-seo";
 
-// Beta: English only. Moves to ClassOfUnicorns.com after the beta.
+// Beta in English and Swedish. Canonical stays on ravolution.se until ClassOfUnicorns.com launches
+// (see docs/classofunicorns/seo-strategy.md for the 301 plan).
 export const Route = createFileRoute("/$lang/classofunicorns")({
   beforeLoad: ({ params }) => {
-    if (params.lang !== "en") throw notFound();
+    if (!isCouLang(params.lang)) throw notFound();
   },
-  head: () => ({
-    meta: [
-      { title: COU_TITLE },
-      { name: "description", content: COU_DESCRIPTION },
-      { property: "og:type", content: "website" },
-      { property: "og:url", content: COU_URL },
-      { property: "og:title", content: COU_TITLE },
-      { property: "og:description", content: COU_DESCRIPTION },
-      { name: "twitter:card", content: "summary" },
-      { name: "robots", content: "index, follow, max-snippet:-1" },
-    ],
-    links: [{ rel: "canonical", href: COU_URL }],
-    scripts: [
-      {
-        type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "EducationalOrganization",
-          name: "ClassOfUnicorns",
-          url: COU_URL,
-          description: COU_DESCRIPTION,
-          parentOrganization: { "@type": "Organization", name: "Ravolution AB", url: "https://ravolution.se" },
-        }),
-      },
-    ],
-  }),
-  component: () => (
-    <LanguageSync>
-      <ClassOfUnicornsPage />
-    </LanguageSync>
-  ),
+  head: ({ params }) => {
+    const lang = (isCouLang(params.lang) ? params.lang : "en") as CouLang;
+    const c = couCopy[lang];
+    const url = couUrl(lang);
+    return {
+      meta: [
+        { title: c.htmlTitle },
+        { name: "description", content: c.metaDescription },
+        { property: "og:type", content: "website" },
+        { property: "og:url", content: url },
+        { property: "og:title", content: c.htmlTitle },
+        { property: "og:description", content: c.metaDescription },
+        { property: "og:locale", content: lang === "sv" ? "sv_SE" : "en_GB" },
+        { property: "og:site_name", content: "Ravolution" },
+        { name: "twitter:card", content: "summary" },
+        { name: "robots", content: "index, follow, max-snippet:-1" },
+      ],
+      links: [{ rel: "canonical", href: url }, ...couAlternates(couUrl)],
+      scripts: [{ type: "application/ld+json", children: JSON.stringify(couLandingJsonLd(lang)) }],
+    };
+  },
+  component: Page,
 });
+
+function Page() {
+  const { lang } = Route.useParams();
+  return (
+    <LanguageSync>
+      <ClassOfUnicornsPage lang={isCouLang(lang) ? lang : "en"} />
+    </LanguageSync>
+  );
+}

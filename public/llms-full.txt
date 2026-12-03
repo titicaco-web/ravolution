@@ -129,6 +129,101 @@ We are based in Stockholm and work primarily with Nordic and European startups, 
 
 Every application receives a response within 10 working days. The full process from application to signed term sheet typically takes 4–6 weeks.
 
+## ClassOfUnicorns: the startup school that builds your startup (beta)
+
+Source: https://ravolution.se/en/classofunicorns (Swedish: https://ravolution.se/sv/classofunicorns). Moves to ClassOfUnicorns.com after the beta.
+
+ClassOfUnicorns is the startup school that builds your startup. Run by Ravolution AB in Stockholm, it combines a short course for every step with the actual build: AI agents and advisors create your MVP to a real security standard, run your first pilots and prepare your investor material, while you lead the company. You pay more up front or share 5–10% with the school; with the 0% model you keep everything.
+
+### Eight steps. Do, prove, decide, learn.
+
+- Step 0 · Apply: Idea brief and founder profile. Gate: accepted by the school. Lesson: https://ravolution.se/en/classofunicorns/learn/venture-studio-what-you-own
+- Step 1 · Imagine: Problem, customer, why you. Gate: the problem written in the customer's own words. Lesson: https://ravolution.se/en/classofunicorns/learn/finding-a-real-problem
+- Step 2 · Validate: Interviews, competitors, market, pricing test. Gate: a go/no-go memo. Lesson: https://ravolution.se/en/classofunicorns/learn/validate-a-startup-idea
+- Step 3 · Plan: Business model, MVP spec, patent and legal check. Gate: spec and risks approved. Lesson: https://ravolution.se/en/classofunicorns/learn/plan-what-not-to-build
+- Step 4 · Build MVP: Agents debate, compare with the global market, then build. Gate: Build Standard checklist green, attack test on staging. Lesson: https://ravolution.se/en/classofunicorns/learn/build-an-mvp-safely
+- Step 5 · Pilot: First 3–5 users, ideally paying. Gate: a metric defined in advance is hit. Lesson: https://ravolution.se/en/classofunicorns/learn/paid-pilots-vs-free-trials
+- Step 6 · Fundraise: Pitch deck, investment memo, data room, investor list. Gate: you approve every message. Nothing is sent automatically. Lesson: https://ravolution.se/en/classofunicorns/learn/how-investors-think
+- Step 7 · Grow: Weekly metrics, decisions, promised vs delivered. Gate: ongoing, logged in the Trust Ledger. Lesson: https://ravolution.se/en/classofunicorns/learn/running-the-company
+
+### Several AIs argue. One decides. You approve.
+
+ChatGPT, Grok and Gemini each propose. Claude weighs it and writes the recommendation. Final call: You and your teacher.
+
+### ClassOfUnicorns compared with accelerators, venture studios and university programmes
+
+Source: https://ravolution.se/en/classofunicorns/compare
+
+There are thousands of accelerators and about a thousand venture studios worldwide. They solve different problems. Here is an honest comparison, so you can choose the right one, even if it isn't us.
+
+- What you get: ClassOfUnicorns: A course for every step and the actual build of your startup | Typical accelerator: A programme, mentors, a network and often funding | Typical venture studio: A team that co-founds and builds the company | University programme (e.g. KTH Innovation): Workshops, coaching and a community
+- Who builds the product: ClassOfUnicorns: AI agents and Ravolution's advisors, with you leading | Typical accelerator: You and your team | Typical venture studio: The studio's team | University programme (e.g. KTH Innovation): You and your team
+- Share of your company: ClassOfUnicorns: 10%, 5% or 0%: you choose | Typical accelerator: Often 5–10% | Typical venture studio: Often 30–80% | University programme (e.g. KTH Innovation): Usually none
+- Cash investment: ClassOfUnicorns: No: you get build, IP and advice instead | Typical accelerator: Often | Typical venture studio: Often | University programme (e.g. KTH Innovation): Rarely
+- Cost to you: ClassOfUnicorns: 39,000–149,000 SEK start + 14,900 SEK/month for 3–12 months (excl. VAT) | Typical accelerator: Usually free; some charge a fee | Typical venture studio: Usually free; paid in equity | University programme (e.g. KTH Innovation): Free
+- Security standard for the product: ClassOfUnicorns: Ravolution Build Standard: ISO 27001-aligned, GDPR by design, attack test before launch | Typical accelerator: Up to you | Typical venture studio: Varies by studio | University programme (e.g. KTH Innovation): Up to you
+- Patents and IP: ClassOfUnicorns: Patentability check; patents filed through Ravolution where it fits | Typical accelerator: Rarely | Typical venture studio: Sometimes | University programme (e.g. KTH Innovation): Sometimes, via the university
+- Who it fits: ClassOfUnicorns: Founders who want to build a real company now and learn the craft while doing it | Typical accelerator: Teams with a product who want capital and a network | Typical venture studio: Founders happy to share most of the company | University programme (e.g. KTH Innovation): Students and researchers
+
+"Typical" ranges vary by programme; check each programme's own terms.
+
+### ClassOfUnicorns and Founder Institute
+
+Founder Institute describes itself as the world's largest pre-seed accelerator and runs a Nordics programme from Stockholm. Its FI Agentic Accelerator is ten sessions plus a Funding Day: an AI-personalised curriculum, mentors, and free AI agents to help you do the work yourself. The Nordics Spring 2026 entrance fee was $399, and mentors share in the outcome through FI's Equity Collective.
+
+ClassOfUnicorns is different in kind: the product is built with you, by AI agents and Ravolution's advisors, to a security standard, and the course is the explanation of what is being built. It costs more, because you get a build team, not only a curriculum. If you want a low-cost programme and will build everything yourself, Founder Institute is a good choice. If you want the company built with you, choose ClassOfUnicorns.
+
+Facts about other programmes checked 3 December 2026.
+
+### Questions and answers
+
+**What is ClassOfUnicorns?**
+
+The startup school that builds your startup. Run by Ravolution AB in Stockholm, it combines a short lesson for every step with the actual build of your company: AI agents and advisors create the MVP, run the first pilots and prepare the investor material, while you lead the company.
+
+**How is it different from an accelerator?**
+
+Accelerators give you a programme, mentors and often funding, and you build the product yourself. In ClassOfUnicorns the product is built with you, to a real security standard, and the course explains every step as you go. Ravolution does not invest cash.
+
+**How is it different from a venture studio?**
+
+Venture studios also build with you, but usually take a large share of the company, often 30–80%. In ClassOfUnicorns you choose: share 10%, 5% or nothing with the school, and pay more up front the less you share.
+
+**What does it cost?**
+
+After acceptance you choose one of three models: share 10% and pay 39,000 SEK to start, share 5% and pay 89,000 SEK, or share 0% and pay 149,000 SEK. All three add 14,900 SEK per month for 3–12 months, including 4,900 SEK of AI operations each month. Prices exclude VAT. You pay only once you're accepted and choose to join.
+
+**Do I need a technical co-founder?**
+
+No. AI agents and Ravolution's advisors build the MVP with you, to the Ravolution Build Standard: ISO 27001-aligned security and GDPR by design, on certified infrastructure.
+
+**When is the deadline?**
+
+Apply to the first cohort by 15 January 2027. Applying takes about five minutes, two if your pitch is ready. You get an answer by email and on your private page; if it's a no, a short note on why.
+
+**Where does it take place?**
+
+The work happens online in TheCreator, Ravolution's Founder Operating System, so you can join from anywhere. Ravolution is based in Stockholm, Sweden.
+
+**Who owns the company?**
+
+You do. The company is yours and you lead it. Depending on the model you choose, ClassOfUnicorns School, run by Ravolution AB, holds 10%, 5% or nothing.
+
+**Is my idea kept private?**
+
+Yes. Your application is read by Ivan Daza and the teachers, and reviewed with the AI models in our AI council. It is never published.
+
+### Free lessons
+
+- Step 0: [What a venture studio does, and what you own](https://ravolution.se/en/classofunicorns/learn/venture-studio-what-you-own) — Who does what and who owns what when you build a startup with a venture studio, before you sign anything.
+- Step 1: [Finding a real problem](https://ravolution.se/en/classofunicorns/learn/finding-a-real-problem) — How to find a startup problem people will pay to solve, and write it in your customer's own words.
+- Step 2: [Validating your idea: evidence over opinions](https://ravolution.se/en/classofunicorns/learn/validate-a-startup-idea) — How to validate a startup idea with interviews, competitors, market size and a pricing test before you build.
+- Step 3: [Planning the MVP: what not to build](https://ravolution.se/en/classofunicorns/learn/plan-what-not-to-build) — How to scope a minimum viable product, check patents and GDPR early, and set a build plan you can actually deliver.
+- Step 4: [Building the MVP safely](https://ravolution.se/en/classofunicorns/learn/build-an-mvp-safely) — How AI agents and advisors build a startup MVP to a real security standard, with tests, checks and an attack test before launch.
+- Step 5: [Paid pilots vs free trials](https://ravolution.se/en/classofunicorns/learn/paid-pilots-vs-free-trials) — Why a small paid pilot with one agreed metric beats a free trial, and how to set one up with your first customers.
+- Step 6: [How investors think](https://ravolution.se/en/classofunicorns/learn/how-investors-think) — What investors look for in an early-stage startup, and how a deck, an investment memo and a data room built from evidence make the raise easier.
+- Step 7: [Running the company: promised vs delivered](https://ravolution.se/en/classofunicorns/learn/running-the-company) — How to run a young company on weekly metrics, logged decisions and a record of what was promised and what was delivered.
+
 ## Entity
 
 Ravolution AB · org. nr 556709-7547 · Stockholm, Sweden · ivan.daza@ravolution.se

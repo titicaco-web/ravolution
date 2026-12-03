@@ -265,7 +265,67 @@
   <url><loc>https://ravolution.se/en/publications/handbok-for-entreprenorer</loc></url>
   <url>
     <loc>https://ravolution.se/en/classofunicorns</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ravolution.se/en/classofunicorns"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://ravolution.se/sv/classofunicorns"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ravolution.se/en/classofunicorns"/>
+  </url>
+  <url>
+    <loc>https://ravolution.se/sv/classofunicorns</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ravolution.se/en/classofunicorns"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://ravolution.se/sv/classofunicorns"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ravolution.se/en/classofunicorns"/>
+  </url>
+  <url>
+    <loc>https://ravolution.se/en/classofunicorns/compare</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ravolution.se/en/classofunicorns/compare"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://ravolution.se/sv/classofunicorns/compare"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ravolution.se/en/classofunicorns/compare"/>
+  </url>
+  <url>
+    <loc>https://ravolution.se/sv/classofunicorns/compare</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ravolution.se/en/classofunicorns/compare"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://ravolution.se/sv/classofunicorns/compare"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ravolution.se/en/classofunicorns/compare"/>
+  </url>
+  <url>
+    <loc>https://ravolution.se/en/classofunicorns/learn</loc>
+    <lastmod>2026-12-03</lastmod>
+  </url>
+  <url>
+    <loc>https://ravolution.se/en/classofunicorns/learn/venture-studio-what-you-own</loc>
+    <lastmod>2026-12-03</lastmod>
+  </url>
+  <url>
+    <loc>https://ravolution.se/en/classofunicorns/learn/finding-a-real-problem</loc>
+    <lastmod>2026-12-03</lastmod>
+  </url>
+  <url>
+    <loc>https://ravolution.se/en/classofunicorns/learn/validate-a-startup-idea</loc>
+    <lastmod>2026-12-03</lastmod>
+  </url>
+  <url>
+    <loc>https://ravolution.se/en/classofunicorns/learn/plan-what-not-to-build</loc>
+    <lastmod>2026-12-03</lastmod>
+  </url>
+  <url>
+    <loc>https://ravolution.se/en/classofunicorns/learn/build-an-mvp-safely</loc>
+    <lastmod>2026-12-03</lastmod>
+  </url>
+  <url>
+    <loc>https://ravolution.se/en/classofunicorns/learn/paid-pilots-vs-free-trials</loc>
+    <lastmod>2026-12-03</lastmod>
+  </url>
+  <url>
+    <loc>https://ravolution.se/en/classofunicorns/learn/how-investors-think</loc>
+    <lastmod>2026-12-03</lastmod>
+  </url>
+  <url>
+    <loc>https://ravolution.se/en/classofunicorns/learn/running-the-company</loc>
+    <lastmod>2026-12-03</lastmod>
   </url>
   <url>
     <loc>https://ravolution.se/en/thecreator</loc>

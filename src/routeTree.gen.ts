@@ -85,6 +85,7 @@ import { Route as SvTjansterRouteImport } from './routes/sv/tjanster'
 import { Route as LangBizmeetIndexRouteImport } from './routes/$lang/bizmeet/index'
 import { Route as LangBizmeetDemoRouteImport } from './routes/$lang/bizmeet/demo'
 import { Route as LangClassofunicornsAcceptedRouteImport } from './routes/$lang/classofunicorns_.accepted'
+import { Route as LangClassofunicornsCompareRouteImport } from './routes/$lang/classofunicorns_.compare'
 import { Route as LangEyehealthintelIndexRouteImport } from './routes/$lang/eyehealthintel/index'
 import { Route as LangEyehealthintelMarketOpportunityRouteImport } from './routes/$lang/eyehealthintel/market-opportunity'
 import { Route as LangGyrocraftIndexRouteImport } from './routes/$lang/gyrocraft/index'
@@ -102,6 +103,8 @@ import { Route as AuthenticatedNetworkAdminRouteImport } from './routes/_authent
 import { Route as EnPublicationsIndexRouteImport } from './routes/en/publications/index'
 import { Route as EnPublicationsHandbokForEntreprenorerRouteImport } from './routes/en/publications/handbok-for-entreprenorer'
 import { Route as LangClassofunicornsApplicationTokenRouteImport } from './routes/$lang/classofunicorns_.application.$token'
+import { Route as LangClassofunicornsLearnIndexRouteImport } from './routes/$lang/classofunicorns_.learn.index'
+import { Route as LangClassofunicornsLearnSlugRouteImport } from './routes/$lang/classofunicorns_.learn.$slug'
 import { Route as ApiPublicPaymentsWebhookRouteImport } from './routes/api/public/payments/webhook'
 
 const IndexRoute = IndexRouteImport.update({
@@ -492,6 +495,12 @@ const LangClassofunicornsAcceptedRoute =
     path: '/$lang/classofunicorns/accepted',
     getParentRoute: () => rootRouteImport,
   } as any)
+const LangClassofunicornsCompareRoute =
+  LangClassofunicornsCompareRouteImport.update({
+    id: '/$lang/classofunicorns_/compare',
+    path: '/$lang/classofunicorns/compare',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const LangEyehealthintelIndexRoute = LangEyehealthintelIndexRouteImport.update({
   id: '/$lang/eyehealthintel/',
   path: '/$lang/eyehealthintel/',
@@ -582,6 +591,18 @@ const LangClassofunicornsApplicationTokenRoute =
     path: '/$lang/classofunicorns/application/$token',
     getParentRoute: () => rootRouteImport,
   } as any)
+const LangClassofunicornsLearnIndexRoute =
+  LangClassofunicornsLearnIndexRouteImport.update({
+    id: '/$lang/classofunicorns_/learn/',
+    path: '/$lang/classofunicorns/learn/',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const LangClassofunicornsLearnSlugRoute =
+  LangClassofunicornsLearnSlugRouteImport.update({
+    id: '/$lang/classofunicorns_/learn/$slug',
+    path: '/$lang/classofunicorns/learn/$slug',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiPublicPaymentsWebhookRoute =
   ApiPublicPaymentsWebhookRouteImport.update({
     id: '/api/public/payments/webhook',
@@ -664,6 +685,7 @@ export interface FileRoutesByFullPath {
   '/pikpcash/': typeof PikpcashIndexRoute
   '/$lang/bizmeet/demo': typeof LangBizmeetDemoRoute
   '/$lang/classofunicorns/accepted': typeof LangClassofunicornsAcceptedRoute
+  '/$lang/classofunicorns/compare': typeof LangClassofunicornsCompareRoute
   '/$lang/eyehealthintel/market-opportunity': typeof LangEyehealthintelMarketOpportunityRoute
   '/$lang/gyrocraft/about': typeof LangGyrocraftAboutRoute
   '/$lang/gyrocraft/acquisition': typeof LangGyrocraftAcquisitionRoute
@@ -682,7 +704,9 @@ export interface FileRoutesByFullPath {
   '/$lang/pikpcash/': typeof LangPikpcashIndexRoute
   '/en/publications/': typeof EnPublicationsIndexRoute
   '/$lang/classofunicorns/application/$token': typeof LangClassofunicornsApplicationTokenRoute
+  '/$lang/classofunicorns/learn/$slug': typeof LangClassofunicornsLearnSlugRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
+  '/$lang/classofunicorns/learn/': typeof LangClassofunicornsLearnIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -759,6 +783,7 @@ export interface FileRoutesByTo {
   '/pikpcash': typeof PikpcashIndexRoute
   '/$lang/bizmeet/demo': typeof LangBizmeetDemoRoute
   '/$lang/classofunicorns/accepted': typeof LangClassofunicornsAcceptedRoute
+  '/$lang/classofunicorns/compare': typeof LangClassofunicornsCompareRoute
   '/$lang/eyehealthintel/market-opportunity': typeof LangEyehealthintelMarketOpportunityRoute
   '/$lang/gyrocraft/about': typeof LangGyrocraftAboutRoute
   '/$lang/gyrocraft/acquisition': typeof LangGyrocraftAcquisitionRoute
@@ -777,7 +802,9 @@ export interface FileRoutesByTo {
   '/$lang/pikpcash': typeof LangPikpcashIndexRoute
   '/en/publications': typeof EnPublicationsIndexRoute
   '/$lang/classofunicorns/application/$token': typeof LangClassofunicornsApplicationTokenRoute
+  '/$lang/classofunicorns/learn/$slug': typeof LangClassofunicornsLearnSlugRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
+  '/$lang/classofunicorns/learn': typeof LangClassofunicornsLearnIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -856,6 +883,7 @@ export interface FileRoutesById {
   '/pikpcash/': typeof PikpcashIndexRoute
   '/$lang/bizmeet/demo': typeof LangBizmeetDemoRoute
   '/$lang/classofunicorns_/accepted': typeof LangClassofunicornsAcceptedRoute
+  '/$lang/classofunicorns_/compare': typeof LangClassofunicornsCompareRoute
   '/$lang/eyehealthintel/market-opportunity': typeof LangEyehealthintelMarketOpportunityRoute
   '/$lang/gyrocraft/about': typeof LangGyrocraftAboutRoute
   '/$lang/gyrocraft/acquisition': typeof LangGyrocraftAcquisitionRoute
@@ -874,7 +902,9 @@ export interface FileRoutesById {
   '/$lang/pikpcash/': typeof LangPikpcashIndexRoute
   '/en/publications/': typeof EnPublicationsIndexRoute
   '/$lang/classofunicorns_/application/$token': typeof LangClassofunicornsApplicationTokenRoute
+  '/$lang/classofunicorns_/learn/$slug': typeof LangClassofunicornsLearnSlugRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
+  '/$lang/classofunicorns_/learn/': typeof LangClassofunicornsLearnIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -953,6 +983,7 @@ export interface FileRouteTypes {
     | '/pikpcash/'
     | '/$lang/bizmeet/demo'
     | '/$lang/classofunicorns/accepted'
+    | '/$lang/classofunicorns/compare'
     | '/$lang/eyehealthintel/market-opportunity'
     | '/$lang/gyrocraft/about'
     | '/$lang/gyrocraft/acquisition'
@@ -971,7 +1002,9 @@ export interface FileRouteTypes {
     | '/$lang/pikpcash/'
     | '/en/publications/'
     | '/$lang/classofunicorns/application/$token'
+    | '/$lang/classofunicorns/learn/$slug'
     | '/api/public/payments/webhook'
+    | '/$lang/classofunicorns/learn/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -1048,6 +1081,7 @@ export interface FileRouteTypes {
     | '/pikpcash'
     | '/$lang/bizmeet/demo'
     | '/$lang/classofunicorns/accepted'
+    | '/$lang/classofunicorns/compare'
     | '/$lang/eyehealthintel/market-opportunity'
     | '/$lang/gyrocraft/about'
     | '/$lang/gyrocraft/acquisition'
@@ -1066,7 +1100,9 @@ export interface FileRouteTypes {
     | '/$lang/pikpcash'
     | '/en/publications'
     | '/$lang/classofunicorns/application/$token'
+    | '/$lang/classofunicorns/learn/$slug'
     | '/api/public/payments/webhook'
+    | '/$lang/classofunicorns/learn'
   id:
     | '__root__'
     | '/'
@@ -1144,6 +1180,7 @@ export interface FileRouteTypes {
     | '/pikpcash/'
     | '/$lang/bizmeet/demo'
     | '/$lang/classofunicorns_/accepted'
+    | '/$lang/classofunicorns_/compare'
     | '/$lang/eyehealthintel/market-opportunity'
     | '/$lang/gyrocraft/about'
     | '/$lang/gyrocraft/acquisition'
@@ -1162,7 +1199,9 @@ export interface FileRouteTypes {
     | '/$lang/pikpcash/'
     | '/en/publications/'
     | '/$lang/classofunicorns_/application/$token'
+    | '/$lang/classofunicorns_/learn/$slug'
     | '/api/public/payments/webhook'
+    | '/$lang/classofunicorns_/learn/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -1240,6 +1279,7 @@ export interface RootRouteChildren {
   PikpcashIndexRoute: typeof PikpcashIndexRoute
   LangBizmeetDemoRoute: typeof LangBizmeetDemoRoute
   LangClassofunicornsAcceptedRoute: typeof LangClassofunicornsAcceptedRoute
+  LangClassofunicornsCompareRoute: typeof LangClassofunicornsCompareRoute
   LangEyehealthintelMarketOpportunityRoute: typeof LangEyehealthintelMarketOpportunityRoute
   LangGyrocraftAboutRoute: typeof LangGyrocraftAboutRoute
   LangGyrocraftAcquisitionRoute: typeof LangGyrocraftAcquisitionRoute
@@ -1257,7 +1297,9 @@ export interface RootRouteChildren {
   LangPikpcashIndexRoute: typeof LangPikpcashIndexRoute
   EnPublicationsIndexRoute: typeof EnPublicationsIndexRoute
   LangClassofunicornsApplicationTokenRoute: typeof LangClassofunicornsApplicationTokenRoute
+  LangClassofunicornsLearnSlugRoute: typeof LangClassofunicornsLearnSlugRoute
   ApiPublicPaymentsWebhookRoute: typeof ApiPublicPaymentsWebhookRoute
+  LangClassofunicornsLearnIndexRoute: typeof LangClassofunicornsLearnIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -1794,6 +1836,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LangClassofunicornsAcceptedRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/$lang/classofunicorns_/compare': {
+      id: '/$lang/classofunicorns_/compare'
+      path: '/$lang/classofunicorns/compare'
+      fullPath: '/$lang/classofunicorns/compare'
+      preLoaderRoute: typeof LangClassofunicornsCompareRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/$lang/eyehealthintel/': {
       id: '/$lang/eyehealthintel/'
       path: '/$lang/eyehealthintel'
@@ -1913,6 +1962,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LangClassofunicornsApplicationTokenRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/$lang/classofunicorns_/learn/': {
+      id: '/$lang/classofunicorns_/learn/'
+      path: '/$lang/classofunicorns/learn'
+      fullPath: '/$lang/classofunicorns/learn/'
+      preLoaderRoute: typeof LangClassofunicornsLearnIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/$lang/classofunicorns_/learn/$slug': {
+      id: '/$lang/classofunicorns_/learn/$slug'
+      path: '/$lang/classofunicorns/learn/$slug'
+      fullPath: '/$lang/classofunicorns/learn/$slug'
+      preLoaderRoute: typeof LangClassofunicornsLearnSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/payments/webhook': {
       id: '/api/public/payments/webhook'
       path: '/api/public/payments/webhook'
@@ -2014,6 +2077,7 @@ const rootRouteChildren: RootRouteChildren = {
   PikpcashIndexRoute: PikpcashIndexRoute,
   LangBizmeetDemoRoute: LangBizmeetDemoRoute,
   LangClassofunicornsAcceptedRoute: LangClassofunicornsAcceptedRoute,
+  LangClassofunicornsCompareRoute: LangClassofunicornsCompareRoute,
   LangEyehealthintelMarketOpportunityRoute:
     LangEyehealthintelMarketOpportunityRoute,
   LangGyrocraftAboutRoute: LangGyrocraftAboutRoute,
@@ -2034,7 +2098,9 @@ const rootRouteChildren: RootRouteChildren = {
   EnPublicationsIndexRoute: EnPublicationsIndexRoute,
   LangClassofunicornsApplicationTokenRoute:
     LangClassofunicornsApplicationTokenRoute,
+  LangClassofunicornsLearnSlugRoute: LangClassofunicornsLearnSlugRoute,
   ApiPublicPaymentsWebhookRoute: ApiPublicPaymentsWebhookRoute,
+  LangClassofunicornsLearnIndexRoute: LangClassofunicornsLearnIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

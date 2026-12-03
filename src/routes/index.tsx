@@ -19,7 +19,11 @@ export const Route = createFileRoute("/")({
     { property: "og:image:alt", content: "Ravolution — Building the missing infrastructure for human progress. 28 patent assets / 369 claims." },
     { name: "twitter:image", content: "https://ravolution.se/og-homepage.jpg" },
   ],
-  links: [{ rel: "canonical", href: "https://ravolution.se/" }] }),
+  links: [{ rel: "canonical", href: "https://ravolution.se/" },
+    { rel: "alternate", hrefLang: "en", href: "https://ravolution.se/en" },
+    { rel: "alternate", hrefLang: "sv", href: "https://ravolution.se/sv" },
+    { rel: "alternate", hrefLang: "es", href: "https://ravolution.se/es" },
+    { rel: "alternate", hrefLang: "x-default", href: "https://ravolution.se/en" }] }),
   component: RootHome,
 });
 

@@ -4,6 +4,9 @@ import { writeFileSync } from "node:fs";
 import { applyCopy } from "../src/components/apply/apply-copy";
 import { theCreatorApplyCopy } from "../src/components/apply/thecreator-apply-copy";
 import { theCreatorPageCopy, THECREATOR_LOGIN_URL } from "../src/components/thecreator/thecreator-page-copy";
+import { couCopy } from "../src/components/classofunicorns/cou-copy";
+import { compareCopy } from "../src/components/classofunicorns/cou-compare";
+import { COU_LESSONS } from "../src/components/classofunicorns/cou-lessons";
 
 export function buildLlmsFull(): string {
   const p = theCreatorPageCopy.en;
@@ -29,6 +32,17 @@ export function buildLlmsFull(): string {
   out.push(`## Apply to Ravolution`, "", `Source: https://ravolution.se/en/apply`, "", a.aiSummary, "");
   out.push(`### ${a.faqTitle}`, "");
   for (const f of a.faqs) out.push(`**${f.q}**`, "", f.a, "");
+  const cu = couCopy.en;
+  const cc = compareCopy.en;
+  out.push(`## ClassOfUnicorns: ${cu.category.toLowerCase()} (beta)`, "", "Source: https://ravolution.se/en/classofunicorns (Swedish: https://ravolution.se/sv/classofunicorns). Moves to ClassOfUnicorns.com after the beta.", "", cu.answer, "");
+  out.push(`### ${cu.stepsTitle}`, "", ...cu.steps.map((x) => `- ${x.tag}: ${x.h}. Gate: ${x.gate} Lesson: https://ravolution.se/en/classofunicorns/learn/${x.slug}`), "");
+  out.push(`### ${cu.councilTitle} ${cu.councilAccent}`, "", `${cu.council.advisors[1]}. ${cu.council.chair[1]}. ${cu.council.final[0]}: ${cu.council.final[1]}.`, "");
+  out.push(`### ${cc.h1}`, "", "Source: https://ravolution.se/en/classofunicorns/compare", "", cc.intro, "");
+  for (const r of cc.rows) out.push(`- ${r.k}: ${cc.heads.slice(1).map((h, i) => `${h}: ${r.v[i]}`).join(" | ")}`);
+  out.push("", cc.tableNote, "", `### ${cc.fiTitle}`, "", ...cc.fiBody.flatMap((x) => [x, ""]), cc.checked, "");
+  out.push(`### ${cu.faqTitle}`, "");
+  for (const f of cu.faqs) out.push(`**${f.q}**`, "", f.a, "");
+  out.push("### Free lessons", "", ...COU_LESSONS.map((l) => `- Step ${l.step}: [${l.title}](https://ravolution.se/en/classofunicorns/learn/${l.slug}) — ${l.description}`), "");
   out.push("## Entity", "", "Ravolution AB · org. nr 556709-7547 · Stockholm, Sweden · ivan.daza@ravolution.se", "");
   return out.join("\n");
 }

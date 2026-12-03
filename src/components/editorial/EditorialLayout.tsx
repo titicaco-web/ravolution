@@ -212,7 +212,7 @@ export const EditorialNav = () => {
     { label: "TheCreator", href: lp("/thecreator") },
     {
       label: "ClassOfUnicorns",
-      href: "/en/classofunicorns",
+      href: language === "sv" ? "/sv/classofunicorns" : "/en/classofunicorns",
       parts: [
         { text: "Class", tone: "gold" },
         { text: "Of", tone: "white" },
@@ -398,7 +398,7 @@ export const EditorialFooter = () => {
             { l: "Missions", h: lp("/#missions") },
             { l: "Systems", h: lp("/portfolio") },
             { l: "TheCreator", h: lp("/thecreator") },
-            { l: "ClassOfUnicorns", h: "/en/classofunicorns" },
+            { l: "ClassOfUnicorns", h: language === "sv" ? "/sv/classofunicorns" : "/en/classofunicorns" },
             { l: "IP & Evidence", h: lp("/evidence") },
             { l: "About", h: lp("/about") },
             { l: "Studio", h: lp("/services") },
