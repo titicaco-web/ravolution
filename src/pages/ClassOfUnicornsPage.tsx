@@ -3,6 +3,7 @@ import { EditorialShell } from "@/components/editorial/EditorialLayout";
 import { submitForm } from "@/lib/submit-form";
 import ivanPortrait from "@/assets/ivan-daza.jpg";
 import {
+  COU_DEADLINE,
   COU_PLATFORMS,
   COU_PRINCIPLES,
   COU_STATS,
@@ -59,10 +60,21 @@ export default function ClassOfUnicornsPage() {
             Our idea is simple. You bring the idea, the brainpower and the vision. We bring teachers, advisors and our
             Founder Operating System, TheCreator. During the course we deliver a real startup together.
           </p>
-          <div className="mt-9 flex flex-wrap items-center gap-5">
+          <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-[15px] font-semibold" aria-label="First cohort">
+            <li>Apply by {COU_DEADLINE}</li>
+            <li style={{ color: BODY }}>First cohort</li>
+            <li style={{ color: BODY }}>Applying takes about 5 minutes, 2 if your pitch is ready</li>
+          </ul>
+          <div className="mt-6 flex flex-wrap items-center gap-5">
             <a href="#apply" className={btn} style={{ background: NAVY, color: "#fff" }}>Deliver your idea</a>
-            <span className="text-[15px]" style={{ color: BODY }}>We respond shortly. If it's a no, we tell you why.</span>
+            <span className="text-[15px] max-w-[420px]" style={{ color: BODY }}>You pay only once you're accepted and choose to join. If it's a no, we tell you why.</span>
           </div>
+          <p className="mt-5 text-[15px]">
+            Not ready yet?{" "}
+            <a href="#feedback" className="font-semibold underline underline-offset-2" style={{ color: GOLD_DARK }}>
+              Send us your pitch and get personal feedback →
+            </a>
+          </p>
           <div className="mt-16 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {COU_STATS.map((s) => (
               <div key={s.n} className={card} style={"dark" in s ? { background: INK, color: "#fff" } : { background: "#fff" }}>
@@ -185,9 +197,9 @@ export default function ClassOfUnicornsPage() {
             <div>
               <h2 className={`${display} text-[38px] md:text-[64px] leading-[1]`}>Start by delivering your idea here.</h2>
               <ol className="mt-8 space-y-4 text-[18px] leading-[1.5]">
-                <li><strong>1. You apply.</strong> Tell us the idea and who you are.</li>
+                <li><strong>1. You apply by {COU_DEADLINE}.</strong> Tell us the idea and who you are. About 5 minutes, 2 if your pitch is ready.</li>
                 <li><strong>2. We respond shortly.</strong></li>
-                <li><strong>3. Accepted?</strong> We show you the cost models and activate you and your concept as a student this semester, with your own case in the class.</li>
+                <li><strong>3. Accepted?</strong> We show you the cost models. You pay only if you choose to join; then we activate you and your concept as a student in the first cohort, with your own case in the class.</li>
                 <li><strong>Not accepted?</strong> You get a short note on why.</li>
               </ol>
               <p className="mt-7 max-w-[460px] text-[16px] leading-[1.55]">
@@ -196,6 +208,24 @@ export default function ClassOfUnicornsPage() {
               </p>
             </div>
             <ApplyForm />
+          </div>
+        </section>
+
+        {/* Not ready yet: pitch feedback */}
+        <section id="feedback" className={`${wrap} py-20 scroll-mt-24`}>
+          <div className="grid gap-10 lg:grid-cols-2">
+            <div>
+              <p className={tag} style={{ color: GOLD_DARK }}>Not ready to apply yet?</p>
+              <h2 className={`${display} mt-3.5 text-[34px] md:text-[52px] leading-[1.02]`}>
+                Send us your pitch. Get honest feedback.
+              </h2>
+              <p className="mt-6 text-[18px] leading-[1.6]" style={{ color: BODY }}>
+                You'll get feedback from the founder personally, together with our AI council: ChatGPT, Grok and Gemini
+                each challenge your pitch, Claude sums up what to fix, and Ivan tells you what he really thinks. Free,
+                and no obligation to apply.
+              </p>
+            </div>
+            <FeedbackForm />
           </div>
         </section>
 
@@ -270,6 +300,9 @@ function ApplyForm() {
       <button type="submit" disabled={state === "sending"} className={`${btn} mt-2 disabled:opacity-60`} style={{ background: GOLD, color: INK }}>
         {state === "sending" ? "Sending…" : "Deliver your idea"}
       </button>
+      <p className="text-[13px] text-center" style={{ color: BODY }}>
+        Apply by {COU_DEADLINE}. You pay only once you're accepted and choose to join.
+      </p>
       {state === "error" && (
         <p role="alert" className="text-[14px]" style={{ color: "#9B2C2C" }}>
           Something went wrong. Please try again, or email ivan.daza@ravolution.se.
@@ -277,6 +310,73 @@ function ApplyForm() {
       )}
       <p className="text-[13px]" style={{ color: BODY }}>
         Your idea stays private and is only read by the ClassOfUnicorns team. See our{" "}
+        <a href="/en/privacy-policy" className="underline underline-offset-2">privacy policy</a>.
+      </p>
+    </form>
+  );
+}
+
+function FeedbackForm() {
+  const [state, setState] = useState<"idle" | "sending" | "sent" | "error">("idle");
+
+  async function onSubmit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const f = new FormData(e.currentTarget);
+    const v = (k: string) => String(f.get(k) ?? "").trim();
+    if (v("website")) return; // honeypot
+    setState("sending");
+    const { error } = await submitForm("send-classofunicorns-feedback", {
+      name: v("name"),
+      email: v("email"),
+      idea: v("pitch"),
+      link: v("link"),
+    });
+    setState(error ? "error" : "sent");
+  }
+
+  if (state === "sent") {
+    return (
+      <div className={`${card} p-9`} style={{ background: "#fff" }} role="status">
+        <h3 className={`${display} text-[28px]`}>Thank you. Your pitch is with us.</h3>
+        <p className="mt-3 text-[17px] leading-[1.55]" style={{ color: BODY }}>
+          You'll get personal feedback by email. When you're ready, apply by {COU_DEADLINE}.
+        </p>
+      </div>
+    );
+  }
+
+  return (
+    <form onSubmit={onSubmit} className={`${card} p-9 flex flex-col gap-4`} style={{ background: "#fff" }}>
+      <div>
+        <label htmlFor="cou-fb-name" className="block text-[14px] font-semibold mb-1.5">Your name</label>
+        <input id="cou-fb-name" name="name" required autoComplete="name" className={input} style={{ borderColor: "#7A8594" }} />
+      </div>
+      <div>
+        <label htmlFor="cou-fb-email" className="block text-[14px] font-semibold mb-1.5">Email</label>
+        <input id="cou-fb-email" name="email" type="email" required autoComplete="email" className={input} style={{ borderColor: "#7A8594" }} />
+      </div>
+      <div>
+        <label htmlFor="cou-fb-pitch" className="block text-[14px] font-semibold mb-1.5">Your pitch</label>
+        <textarea id="cou-fb-pitch" name="pitch" required rows={5} maxLength={4000} placeholder="The problem, who has it, your solution, and why now" className={input} style={{ borderColor: "#7A8594" }} />
+      </div>
+      <div>
+        <label htmlFor="cou-fb-link" className="block text-[14px] font-semibold mb-1.5">Link to your deck (optional, https://)</label>
+        <input id="cou-fb-link" name="link" type="url" className={input} style={{ borderColor: "#7A8594" }} />
+      </div>
+      <div className="hidden" aria-hidden>
+        <label htmlFor="cou-fb-website">Website</label>
+        <input id="cou-fb-website" name="website" tabIndex={-1} autoComplete="off" />
+      </div>
+      <button type="submit" disabled={state === "sending"} className={`${btn} mt-2 disabled:opacity-60`} style={{ background: NAVY, color: "#fff" }}>
+        {state === "sending" ? "Sending…" : "Send my pitch for feedback"}
+      </button>
+      {state === "error" && (
+        <p role="alert" className="text-[14px]" style={{ color: "#9B2C2C" }}>
+          Something went wrong. Please try again, or email ivan.daza@ravolution.se.
+        </p>
+      )}
+      <p className="text-[13px]" style={{ color: BODY }}>
+        Your pitch stays private. It is read by Ivan and reviewed with the AI models in our AI council. See our{" "}
         <a href="/en/privacy-policy" className="underline underline-offset-2">privacy policy</a>.
       </p>
     </form>

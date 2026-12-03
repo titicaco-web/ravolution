@@ -4,6 +4,8 @@
  */
 export const COU_URL = "https://ravolution.se/en/classofunicorns";
 export const COU_DOMAIN = "classofunicorns.com";
+/** First cohort application deadline (owner decision 3 Dec 2026). */
+export const COU_DEADLINE = "15 January 2027";
 
 export const COU_TITLE = "ClassOfUnicorns — a startup school that builds your company | Ravolution";
 export const COU_DESCRIPTION =

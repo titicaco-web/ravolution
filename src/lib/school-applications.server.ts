@@ -6,7 +6,7 @@
 const THECREATOR_API = "https://c--76d48b6e-206f-4799-9bb6-24ad3e41ac12-prod.lovable.cloud";
 const THECREATOR_PUBLISHABLE_KEY = "sb_publishable_NYkz8WyB_2WCwzXbPHL3gQ_ol_bjEeG";
 
-export type SchoolApplication = { name: string; email: string; idea: string; link?: string };
+export type SchoolApplication = { name: string; email: string; idea: string; link?: string; kind?: "application" | "pitch_feedback" };
 
 export function schoolApplicationPayload(a: SchoolApplication) {
   const link = (a.link ?? "").trim();
@@ -15,6 +15,7 @@ export function schoolApplicationPayload(a: SchoolApplication) {
     _email: a.email.trim().slice(0, 320),
     _idea: a.idea.trim().slice(0, 4000),
     _link: link.startsWith("https://") ? link.slice(0, 500) : null,
+    _kind: a.kind ?? "application",
   };
 }
 

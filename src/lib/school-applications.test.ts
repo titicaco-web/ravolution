@@ -4,7 +4,7 @@ import { schoolApplicationPayload, storeSchoolApplication } from "./school-appli
 
 describe("ClassOfUnicorns applications to TheCreator", () => {
   test("trims fields and drops non-https links", () => {
-    assert.deepEqual(schoolApplicationPayload({ name: " Ann ", email: " a@b.se ", idea: " x ", link: "http://x.se" }), { _name: "Ann", _email: "a@b.se", _idea: "x", _link: null });
+    assert.deepEqual(schoolApplicationPayload({ name: " Ann ", email: " a@b.se ", idea: " x ", link: "http://x.se" }), { _name: "Ann", _email: "a@b.se", _idea: "x", _link: null, _kind: "application" });
     assert.equal(schoolApplicationPayload({ name: "A", email: "a@b.se", idea: "x", link: "https://deck.example" })._link, "https://deck.example");
   });
   test("calls only the public submit RPC and returns the id", async () => {
