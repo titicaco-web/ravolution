@@ -4,6 +4,7 @@ import { useLanguage } from "@/i18n/LanguageContext";
 import { useLangPath } from "@/hooks/use-lang-path";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
 import LoginMenu, { THECREATOR_LOGIN_URL } from "@/components/editorial/LoginMenu";
+import { ClassOfUnicornsHeaderChip, ClassOfUnicornsHeaderLink } from "@/components/editorial/ClassOfUnicornsHeaderLink";
 
 /* ───────── Preloader ───────── */
 export const EditorialPreloader = () => {
@@ -257,7 +258,8 @@ export const EditorialNav = () => {
 
           <div className="flex items-center gap-4">
             <div className="hidden md:block"><LanguageSwitcher /></div>
-            <div className="hidden md:block"><LoginMenu /></div>
+            <div className="hidden md:block shrink-0"><ClassOfUnicornsHeaderLink /></div>
+            <div className="hidden md:block shrink-0 whitespace-nowrap"><LoginMenu /></div>
             <Link
               to={lp("/contact")}
               className="edit-label hidden lg:inline-flex text-[hsl(var(--accent-edit))] border border-[hsl(var(--accent-edit))] px-4 py-2 hover:bg-[hsl(var(--accent-edit))] hover:text-black transition-colors"
@@ -265,6 +267,7 @@ export const EditorialNav = () => {
               Private briefing →
             </Link>
             <div className="flex items-center gap-2">
+              <ClassOfUnicornsHeaderChip />
               <a
                 href={THECREATOR_LOGIN_URL}
                 aria-label="Log in to TheCreator — Founder Operating System"
